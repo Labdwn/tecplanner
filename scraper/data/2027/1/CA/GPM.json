@@ -1,0 +1,120 @@
+{
+  "codigoEscuela": "GPM",
+  "nombreEscuela": "AREA ACADEMICA DE GERENCIA DE PROYECTOS",
+  "codigoSede": "CA",
+  "nombreSede": "CAMPUS TECNOLOGICO CENTRAL CARTAGO",
+  "anio": 2027,
+  "periodo": "1",
+  "cursos": [
+    {
+      "codigo": "GP0103",
+      "nombre": "Evaluación financiera de proyectos",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "GONZALEZ LEON BERNAL",
+          "modalidad": "Virtual",
+          "horario": "MAR[18:00-21:50] JUE[18:00-21:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "GP0100",
+      "nombre": "Estrategia y gerencia de proyectos",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 2,
+          "profesor": "GUILLEN MIRANDA ERICK",
+          "modalidad": "Virtual",
+          "horario": "MAR[18:00-21:50] JUE[18:00-21:50]"
+        },
+        {
+          "grupo": 1,
+          "profesor": "MORA ROJAS ALFREDO",
+          "modalidad": "Virtual",
+          "horario": "LUN[18:00-21:50] MIE[18:00-21:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "GP0204",
+      "nombre": "Técnicas y herramientas para gerencia de proyectos",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "MONTENEGRO SOLIS FABIAN",
+          "modalidad": "Virtual",
+          "horario": "MAR[18:00-21:50] JUE[18:00-21:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "GP2502",
+      "nombre": "Desarrollo de capacidades organizacionales para la administración de proyectos",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "MUÑOZ CASTRO DONAL",
+          "modalidad": "Virtual",
+          "horario": "MAR[18:00-21:50] JUE[18:00-21:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "GP0201",
+      "nombre": "Gerencia de proyectos I",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "NAVARRO MATA JORGE",
+          "modalidad": "Virtual",
+          "horario": "LUN[18:00-21:50] MIE[18:00-21:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "GP2515",
+      "nombre": "Gestión de proyectos y modelos agiles en desarrollo de software",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "NOVO GUTIERREZ LUDBYG JOHANES",
+          "modalidad": "Virtual",
+          "horario": "MAR[18:00-21:50] JUE[18:00-21:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "GP2523",
+      "nombre": "Herramientas para proyectos de construcción",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "RAMIREZ CHACON MARCO",
+          "modalidad": "Virtual",
+          "horario": "MAR[18:00-21:50] JUE[18:00-21:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "GP0205",
+      "nombre": "Oficina de proyectos y portafolios",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "SALAZAR ROJAS FIORELLA MARIA",
+          "modalidad": "Virtual",
+          "horario": "LUN[18:00-21:50] MIE[18:00-21:50]"
+        }
+      ]
+    }
+  ]
+}

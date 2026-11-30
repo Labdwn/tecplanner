@@ -228,14 +228,16 @@
     "historial": [
       "2026-2",
       "2026-1",
-      "2025-2"
+      "2025-2",
+      "2027-1"
     ]
   },
   "GP2502": {
     "nombre": "Desarrollo de capacidades organizacionales para la administración de proyectos",
     "creditos": 4,
     "historial": [
-      "2026-2"
+      "2026-2",
+      "2027-1"
     ]
   },
   "GP0201": {
@@ -243,7 +245,8 @@
     "creditos": 4,
     "historial": [
       "2026-2",
-      "2025-1"
+      "2025-1",
+      "2027-1"
     ]
   },
   "GP0205": {
@@ -251,7 +254,8 @@
     "creditos": 4,
     "historial": [
       "2026-2",
-      "2025-1"
+      "2025-1",
+      "2027-1"
     ]
   },
   "GP0203": {
@@ -4937,7 +4941,8 @@
       "2025-2",
       "2025-1",
       "2025-1V",
-      "2026-1V"
+      "2026-1V",
+      "2027-1"
     ]
   },
   "SO5902": {
@@ -6947,7 +6952,8 @@
     "creditos": 4,
     "historial": [
       "2026-1",
-      "2025-2"
+      "2025-2",
+      "2027-1"
     ]
   },
   "GP0204": {
@@ -6955,7 +6961,8 @@
     "creditos": 4,
     "historial": [
       "2026-1",
-      "2025-2"
+      "2025-2",
+      "2027-1"
     ]
   },
   "GP2516": {
@@ -6969,7 +6976,8 @@
     "nombre": "Herramientas para proyectos de construcción",
     "creditos": 4,
     "historial": [
-      "2026-1"
+      "2026-1",
+      "2027-1"
     ]
   },
   "GP2508": {
@@ -7018,7 +7026,8 @@
     "creditos": 4,
     "historial": [
       "2026-1",
-      "2025-2"
+      "2025-2",
+      "2027-1"
     ]
   },
   "LE1108": {
@@ -7026,7 +7035,8 @@
     "creditos": 4,
     "historial": [
       "2026-1",
-      "2025-2"
+      "2025-2",
+      "2027-1"
     ]
   },
   "LE1303": {
@@ -7058,7 +7068,8 @@
     "creditos": 4,
     "historial": [
       "2026-1",
-      "2025-2"
+      "2025-2",
+      "2027-1"
     ]
   },
   "EM4610": {
@@ -9886,7 +9897,8 @@
     "nombre": "Gestión de proyectos y modelos agiles en desarrollo de software",
     "creditos": 4,
     "historial": [
-      "2025-1"
+      "2025-1",
+      "2027-1"
     ]
   },
   "AU5442": {
