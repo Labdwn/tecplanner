@@ -39,6 +39,19 @@
       ]
     },
     {
+      "codigo": "MA0101",
+      "nombre": "Matemática general",
+      "creditos": 2,
+      "grupos": [
+        {
+          "grupo": 40,
+          "profesor": "CHACON VARGAS ERICK",
+          "modalidad": "Regular",
+          "horario": "MIE[09:30-12:20] VIE[09:30-11:20]"
+        }
+      ]
+    },
+    {
       "codigo": "MA1303",
       "nombre": "Matemática básica para administración",
       "creditos": 4,
@@ -48,19 +61,6 @@
           "profesor": "CHINCHILLA VALVERDE JORGE LUIS",
           "modalidad": "Regular",
           "horario": "MAR[17:30-21:05]"
-        }
-      ]
-    },
-    {
-      "codigo": "MA0101",
-      "nombre": "Matemática general",
-      "creditos": 2,
-      "grupos": [
-        {
-          "grupo": 40,
-          "profesor": "ESQUIVEL SAMUDIO JEISON",
-          "modalidad": "Regular",
-          "horario": "MIE[09:30-12:20] VIE[09:30-11:20]"
         }
       ]
     },

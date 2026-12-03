@@ -354,12 +354,6 @@
           "horario": "MAR[18:00-19:50] JUE[18:00-19:50]"
         },
         {
-          "grupo": 7,
-          "profesor": "CHACON VARGAS ERICK",
-          "modalidad": "Regular",
-          "horario": "MAR[13:00-14:50] JUE[13:00-14:50]"
-        },
-        {
           "grupo": 6,
           "profesor": "ESQUIVEL SAMUDIO JEISON",
           "modalidad": "Regular",
@@ -388,6 +382,12 @@
           "profesor": "VALVERDE SANCHEZ SAMUEL",
           "modalidad": "Regular",
           "horario": "MIE[15:00-16:50] VIE[15:00-16:50]"
+        },
+        {
+          "grupo": 7,
+          "profesor": "VEGA VASQUEZ ARTURO",
+          "modalidad": "Regular",
+          "horario": "MAR[13:00-14:50] JUE[13:00-14:50]"
         }
       ]
     },
