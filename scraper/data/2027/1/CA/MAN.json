@@ -1,0 +1,36 @@
+{
+  "codigoEscuela": "MAN",
+  "nombreEscuela": "AREA ACADEMICA DE ANALITICA DE NEGOCIO",
+  "codigoSede": "CA",
+  "nombreSede": "CAMPUS TECNOLOGICO CENTRAL CARTAGO",
+  "anio": 2027,
+  "periodo": "1",
+  "cursos": [
+    {
+      "codigo": "BA2002",
+      "nombre": "Visualización de datos y storytelling",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "HERNANDEZ BONILLA ERICK",
+          "modalidad": "Virtual",
+          "horario": "MIE[17:00-20:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "BA2001",
+      "nombre": "Análisis exploratorio de datos",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "SOLIS FONSECA CARLOS",
+          "modalidad": "Virtual",
+          "horario": "LUN[17:00-20:50]"
+        }
+      ]
+    }
+  ]
+}
