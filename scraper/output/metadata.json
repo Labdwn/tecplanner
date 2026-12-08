@@ -1,10 +1,12 @@
 {
-  "anio": 2027,
+  "anio": 2026,
   "periodos": [
-    "1"
+    "1",
+    "1V",
+    "2"
   ],
   "totalEscuelas": 70,
-  "totalCursos": 307,
-  "totalArchivos": 35,
-  "ultimaActualizacion": "2026-12-07T17:48:43.342Z"
+  "totalCursos": 1066,
+  "totalArchivos": 203,
+  "ultimaActualizacion": "2026-12-08T17:24:10.254Z"
 }
