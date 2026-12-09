@@ -1,0 +1,23 @@
+{
+  "codigoEscuela": "FH",
+  "nombreEscuela": "FORMACION HUMANISTICA",
+  "codigoSede": "SC",
+  "nombreSede": "CAMPUS TECNOLOGICO LOCAL SAN CARLOS",
+  "anio": 2026,
+  "periodo": "1V",
+  "cursos": [
+    {
+      "codigo": "FH0117",
+      "nombre": "Literatura fantástica: Tolkien y el señor de los anillos",
+      "creditos": 0,
+      "grupos": [
+        {
+          "grupo": 50,
+          "profesor": "JAEN ESPAÑA ADRIAN",
+          "modalidad": "Virtual",
+          "horario": "MAR[17:00-19:40] MIE[17:00-19:40] JUE[17:00-19:40] VIE[17:00-19:40]"
+        }
+      ]
+    }
+  ]
+}

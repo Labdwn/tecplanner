@@ -7,6 +7,19 @@
   "periodo": "1V",
   "cursos": [
     {
+      "codigo": "AE4128",
+      "nombre": "Auditoría I",
+      "creditos": 2,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "ARAYA LEANDRO ARNOLDO",
+          "modalidad": "Virtual",
+          "horario": "LUN[07:30-10:20] MIE[07:30-10:20] VIE[07:30-09:20]"
+        }
+      ]
+    },
+    {
       "codigo": "AE2505",
       "nombre": "Estadística I",
       "creditos": 3,
@@ -45,6 +58,19 @@
         {
           "grupo": 2,
           "profesor": "THAMES RAMIREZ KARLA",
+          "modalidad": "Virtual",
+          "horario": "LUN[07:30-11:20] MIE[07:30-11:20] VIE[07:30-10:20]"
+        }
+      ]
+    },
+    {
+      "codigo": "AE4548",
+      "nombre": "Creatividad e innovación empresarial",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "LEIVA BONILLA JUAN CARLOS",
           "modalidad": "Virtual",
           "horario": "LUN[07:30-11:20] MIE[07:30-11:20] VIE[07:30-10:20]"
         }
