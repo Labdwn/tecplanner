@@ -287,6 +287,12 @@
           "horario": "MAR[18:00-20:50] JUE[18:00-19:50]"
         },
         {
+          "grupo": 2,
+          "profesor": "ESQUIVEL SAMUDIO JEISON",
+          "modalidad": "Regular",
+          "horario": "MAR[09:30-12:20] JUE[09:30-11:20]"
+        },
+        {
           "grupo": 4,
           "profesor": "JIMENEZ MADRIGAL JORGE",
           "modalidad": "Regular",
@@ -333,12 +339,6 @@
           "profesor": "SOLIS PALMA ANGIE",
           "modalidad": "Regular",
           "horario": "MAR[07:30-10:20] JUE[07:30-09:20]"
-        },
-        {
-          "grupo": 2,
-          "profesor": "VEGA VASQUEZ ARTURO",
-          "modalidad": "Regular",
-          "horario": "MAR[09:30-12:20] JUE[09:30-11:20]"
         }
       ]
     },

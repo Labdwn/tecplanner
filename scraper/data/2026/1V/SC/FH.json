@@ -7,6 +7,19 @@
   "periodo": "1V",
   "cursos": [
     {
+      "codigo": "FH0255",
+      "nombre": "Alcances de la autonomía universitaria",
+      "creditos": 0,
+      "grupos": [
+        {
+          "grupo": 50,
+          "profesor": "ALARCON ZAMORA SHIRLEY",
+          "modalidad": "Virtual",
+          "horario": "MAR[17:00-19:40] MIE[17:00-19:40] JUE[17:00-19:40] VIE[17:00-19:40]"
+        }
+      ]
+    },
+    {
       "codigo": "FH0117",
       "nombre": "Literatura fantástica: Tolkien y el señor de los anillos",
       "creditos": 0,
@@ -14,6 +27,32 @@
         {
           "grupo": 50,
           "profesor": "JAEN ESPAÑA ADRIAN",
+          "modalidad": "Virtual",
+          "horario": "MAR[17:00-19:40] MIE[17:00-19:40] JUE[17:00-19:40] VIE[17:00-19:40]"
+        }
+      ]
+    },
+    {
+      "codigo": "FH0274",
+      "nombre": "Estoicismo: ¿una filosofía para el presente?",
+      "creditos": 0,
+      "grupos": [
+        {
+          "grupo": 50,
+          "profesor": "MORA BENAVIDES BERENICE",
+          "modalidad": "Virtual",
+          "horario": "MAR[17:00-19:40] MIE[17:00-19:40] JUE[17:00-19:40] VIE[17:00-19:40]"
+        }
+      ]
+    },
+    {
+      "codigo": "FH0191",
+      "nombre": "Introducción al pensamiento critico",
+      "creditos": 0,
+      "grupos": [
+        {
+          "grupo": 50,
+          "profesor": "SALAS ACUÑA ERICK",
           "modalidad": "Virtual",
           "horario": "MAR[17:00-19:40] MIE[17:00-19:40] JUE[17:00-19:40] VIE[17:00-19:40]"
         }

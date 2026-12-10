@@ -96,19 +96,6 @@
           "horario": "MIE[09:00-12:50] JUE[09:00-12:50] VIE[09:00-12:50]"
         }
       ]
-    },
-    {
-      "codigo": "FH0151",
-      "nombre": "Brujas, hadas y fantasmas en Shakespeare",
-      "creditos": 0,
-      "grupos": [
-        {
-          "grupo": 20,
-          "profesor": "SEQUEIRA CASTRO DAVID",
-          "modalidad": "Virtual",
-          "horario": "MIE[09:00-12:50] JUE[09:00-12:50] VIE[09:00-12:50]"
-        }
-      ]
     }
   ]
 }
