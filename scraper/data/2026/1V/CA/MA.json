@@ -51,16 +51,35 @@
       ]
     },
     {
+      "codigo": "MA2105",
+      "nombre": "Ecuaciones diferenciales",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 2,
+          "profesor": "BRENES GOMEZ  RANDALL",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[17:00-20:50] MIE[17:00-20:50] JUE[17:00-19:50]"
+        },
+        {
+          "grupo": 1,
+          "profesor": "FIGUEROA MATA GEOVANNI",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
+        },
+        {
+          "grupo": 3,
+          "profesor": "MARIN SANCHEZ MARIO",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-15:50]"
+        }
+      ]
+    },
+    {
       "codigo": "MA1102",
       "nombre": "Cálculo diferencial e integral",
       "creditos": 4,
       "grupos": [
-        {
-          "grupo": 5,
-          "profesor": "BLANCO BENAMBURG RANDALL",
-          "modalidad": "Regular",
-          "horario": "MAR[13:00-17:50] MIE[13:00-17:50] JUE[13:00-16:50]"
-        },
         {
           "grupo": 1,
           "profesor": "CORDERO QUIROS MARCIAL",
@@ -84,31 +103,6 @@
           "profesor": "SANCHEZ FERNANDEZ IVONNE",
           "modalidad": "Semipresencial",
           "horario": "MAR[07:30-12:20] MIE[07:30-12:20] JUE[07:30-11:20]"
-        }
-      ]
-    },
-    {
-      "codigo": "MA2105",
-      "nombre": "Ecuaciones diferenciales",
-      "creditos": 4,
-      "grupos": [
-        {
-          "grupo": 2,
-          "profesor": "BRENES GOMEZ  RANDALL",
-          "modalidad": "Semipresencial",
-          "horario": "MAR[17:00-20:50] MIE[17:00-20:50] JUE[17:00-19:50]"
-        },
-        {
-          "grupo": 1,
-          "profesor": "FIGUEROA MATA GEOVANNI",
-          "modalidad": "Semipresencial",
-          "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
-        },
-        {
-          "grupo": 3,
-          "profesor": "MARIN SANCHEZ MARIO",
-          "modalidad": "Semipresencial",
-          "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-15:50]"
         }
       ]
     },
