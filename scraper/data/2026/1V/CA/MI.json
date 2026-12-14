@@ -12,20 +12,87 @@
       "creditos": 3,
       "grupos": [
         {
+          "grupo": 3,
+          "profesor": "BERMUDEZ CHACON MARVIN",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[08:30-12:20] MIE[08:30-12:20] JUE[08:30-11:20]"
+        },
+        {
           "grupo": 1,
           "profesor": "OTAROLA ZUÑIGA CARLOS",
           "modalidad": "Virtual",
-          "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-15:50]",
-          "edificio": null,
-          "aula": null
+          "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-15:50]"
         },
         {
           "grupo": 2,
           "profesor": "UREÑA SANDI NOEL",
           "modalidad": "Virtual",
-          "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]",
-          "edificio": null,
-          "aula": null
+          "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
+        }
+      ]
+    },
+    {
+      "codigo": "MI3124",
+      "nombre": "Dibujo industrial",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "HERNANDEZ GONZALEZ VICTOR JULIO",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[08:30-12:20] MIE[08:30-12:20] JUE[08:30-11:20]"
+        }
+      ]
+    },
+    {
+      "codigo": "MI3115",
+      "nombre": "Resistencia de materiales",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "MATA COTO MANUEL",
+          "modalidad": "Regular",
+          "horario": "MAR[07:30-14:50] JUE[07:30-11:20]"
+        }
+      ]
+    },
+    {
+      "codigo": "MI3117",
+      "nombre": "Dinámica",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "MONTERO JIMENEZ JUAN JOSE",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-15:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "MI2106",
+      "nombre": "Estática",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "MORERA HIDALGO JULIO",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[08:30-12:20] MIE[08:30-12:20] JUE[08:30-11:20]"
+        }
+      ]
+    },
+    {
+      "codigo": "MI3104",
+      "nombre": "Laboratorio procesos de manufactura",
+      "creditos": 2,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "ROJAS GOMEZ JULIO CESAR",
+          "modalidad": "Regular",
+          "horario": "MAR[07:30-16:50] MIE[07:30-10:20]"
         }
       ]
     }
