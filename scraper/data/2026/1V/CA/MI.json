@@ -7,31 +7,6 @@
   "periodo": "1V",
   "cursos": [
     {
-      "codigo": "MI2101",
-      "nombre": "Dibujo técnico",
-      "creditos": 3,
-      "grupos": [
-        {
-          "grupo": 3,
-          "profesor": "BERMUDEZ CHACON MARVIN",
-          "modalidad": "Semipresencial",
-          "horario": "MAR[08:30-12:20] MIE[08:30-12:20] JUE[08:30-11:20]"
-        },
-        {
-          "grupo": 1,
-          "profesor": "OTAROLA ZUÑIGA CARLOS",
-          "modalidad": "Virtual",
-          "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-15:50]"
-        },
-        {
-          "grupo": 2,
-          "profesor": "UREÑA SANDI NOEL",
-          "modalidad": "Virtual",
-          "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
-        }
-      ]
-    },
-    {
       "codigo": "MI3124",
       "nombre": "Dibujo industrial",
       "creditos": 4,
@@ -84,15 +59,21 @@
       ]
     },
     {
-      "codigo": "MI3104",
-      "nombre": "Laboratorio procesos de manufactura",
-      "creditos": 2,
+      "codigo": "MI2101",
+      "nombre": "Dibujo técnico",
+      "creditos": 3,
       "grupos": [
         {
           "grupo": 1,
-          "profesor": "ROJAS GOMEZ JULIO CESAR",
-          "modalidad": "Regular",
-          "horario": "MAR[07:30-16:50] MIE[07:30-10:20]"
+          "profesor": "OTAROLA ZUÑIGA CARLOS",
+          "modalidad": "Virtual",
+          "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-15:50]"
+        },
+        {
+          "grupo": 2,
+          "profesor": "UREÑA SANDI NOEL",
+          "modalidad": "Virtual",
+          "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
         }
       ]
     }

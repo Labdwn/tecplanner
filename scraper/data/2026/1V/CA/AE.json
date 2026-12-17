@@ -64,6 +64,19 @@
       ]
     },
     {
+      "codigo": "AE3414",
+      "nombre": "Fundamentos de mercadeo",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "GUZMAN RIVERA DIEGO ANDRES",
+          "modalidad": "Virtual",
+          "horario": "LUN[07:30-11:20] MIE[07:30-11:20] VIE[07:30-10:20]"
+        }
+      ]
+    },
+    {
       "codigo": "AE4548",
       "nombre": "Creatividad e innovación empresarial",
       "creditos": 3,
@@ -86,6 +99,12 @@
           "profesor": "MARTINEZ GUTIERREZ BERNAL",
           "modalidad": "Virtual",
           "horario": "LUN[07:30-11:20] MIE[07:30-11:20]"
+        },
+        {
+          "grupo": 2,
+          "profesor": "RODRIGUEZ BARQUERO  RONNY",
+          "modalidad": "Virtual",
+          "horario": "LUN[07:30-11:20] MIE[07:30-11:20] VIE[07:30-10:20]"
         }
       ]
     },

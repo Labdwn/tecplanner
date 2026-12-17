@@ -31,32 +31,6 @@
           "horario": "MAR[08:30-12:20] MIE[09:30-12:20] JUE[08:30-12:20] MAR[08:30-12:20] MIE[09:30-12:20] JUE[08:30-12:20]"
         }
       ]
-    },
-    {
-      "codigo": "QU2403",
-      "nombre": "Química orgánica",
-      "creditos": 3,
-      "grupos": [
-        {
-          "grupo": 1,
-          "profesor": "PUENTE URBINA ALLEN ARTURO",
-          "modalidad": "Regular",
-          "horario": "MAR[08:30-12:20] MIE[09:30-12:20] JUE[08:30-12:20]"
-        }
-      ]
-    },
-    {
-      "codigo": "QU2407",
-      "nombre": "Fundamentos de química orgánica",
-      "creditos": 3,
-      "grupos": [
-        {
-          "grupo": 1,
-          "profesor": "SANDOVAL MORA JOSE ALBERTO",
-          "modalidad": "Regular",
-          "horario": "MAR[08:30-12:20] MIE[09:30-12:20] JUE[08:30-12:20]"
-        }
-      ]
     }
   ]
 }

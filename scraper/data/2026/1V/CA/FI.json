@@ -33,19 +33,6 @@
       ]
     },
     {
-      "codigo": "FI1202",
-      "nombre": "Laboratorio física general II",
-      "creditos": 1,
-      "grupos": [
-        {
-          "grupo": 1,
-          "profesor": "MAYORGA ESPINOZA CARLOS",
-          "modalidad": "Regular",
-          "horario": "MAR[13:00-15:50] JUE[13:00-14:50]"
-        }
-      ]
-    },
-    {
       "codigo": "FI1101",
       "nombre": "Física general I",
       "creditos": 3,

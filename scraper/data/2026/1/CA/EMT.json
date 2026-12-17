@@ -344,25 +344,6 @@
       ]
     },
     {
-      "codigo": "MT2001",
-      "nombre": "Circuitos eléctricos en CC y CA",
-      "creditos": 3,
-      "grupos": [
-        {
-          "grupo": 1,
-          "profesor": "MEZA OBANDO FELIPE",
-          "modalidad": "Semipresencial",
-          "horario": "MAR[07:30-09:20] JUE[07:30-09:20]"
-        },
-        {
-          "grupo": 2,
-          "profesor": "MORA MELENDEZ JAIME",
-          "modalidad": "Semipresencial",
-          "horario": "MAR[13:00-14:50] JUE[13:00-14:50]"
-        }
-      ]
-    },
-    {
       "codigo": "MT8001",
       "nombre": "Teoría de comunicación y procesamiento de señales",
       "creditos": 3,
@@ -398,6 +379,25 @@
           "profesor": "MONTERO RODRIGUEZ JUAN JOSE",
           "modalidad": "Semipresencial",
           "horario": "MAR[13:00-14:50] JUE[13:00-14:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "MT2001",
+      "nombre": "Circuitos eléctricos en CC y CA",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 2,
+          "profesor": "MORA MELENDEZ JAIME",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[13:00-14:50] JUE[13:00-14:50]"
+        },
+        {
+          "grupo": 1,
+          "profesor": "VAQUERANO PINEDA NICOLAS",
+          "modalidad": "Semipresencial",
+          "horario": "LUN[07:30-11:20] MAR[07:30-09:20] JUE[07:30-09:20]"
         }
       ]
     },
