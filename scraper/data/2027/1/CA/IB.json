@@ -129,7 +129,7 @@
           "grupo": 1,
           "profesor": "BRENES MADRIZ  JAIME",
           "modalidad": "Regular",
-          "horario": "VIE[08:30-11:20] VIE[08:30-11:20] VIE[08:30-11:20]"
+          "horario": "VIE[13:00-15:50] VIE[13:00-15:50]"
         }
       ]
     },
@@ -217,7 +217,7 @@
         },
         {
           "grupo": 4,
-          "profesor": null,
+          "profesor": "PALMA CALVO MARIA PAULA",
           "modalidad": "Laboratorio",
           "horario": "MIE[16:00-18:50]"
         },
@@ -257,19 +257,6 @@
           "profesor": "VALERIN BERROCAL KARLA",
           "modalidad": "Semipresencial",
           "horario": "JUE[08:30-11:20]"
-        }
-      ]
-    },
-    {
-      "codigo": "IB4816",
-      "nombre": "Control y aseguramiento de calidad para la industria",
-      "creditos": 3,
-      "grupos": [
-        {
-          "grupo": 1,
-          "profesor": "MENESES MONTERO KARLA",
-          "modalidad": "Semipresencial",
-          "horario": "JUE[13:00-15:50]"
         }
       ]
     },

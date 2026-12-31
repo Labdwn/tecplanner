@@ -33,6 +33,25 @@
       ]
     },
     {
+      "codigo": "IC8068",
+      "nombre": "Diseño de juegos",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 51,
+          "profesor": "MORA ZAMORA RODOLFO DE JESUS",
+          "modalidad": "Virtual",
+          "horario": "LUN[07:55-11:30] MAR[07:55-11:30] MIE[07:55-10:35]"
+        },
+        {
+          "grupo": 50,
+          "profesor": "ROJAS VEGA DIEGO",
+          "modalidad": "Virtual",
+          "horario": "LUN[07:55-11:30] MAR[07:55-11:30] MIE[07:55-10:35]"
+        }
+      ]
+    },
+    {
       "codigo": "IC6831",
       "nombre": "Aseguramiento de la calidad del software",
       "creditos": 3,
@@ -42,19 +61,6 @@
           "profesor": "RODRIGUEZ OVARES MARCO",
           "modalidad": "Virtual",
           "horario": "MAR[12:30-16:05] MIE[12:30-16:05] JUE[13:25-16:05] MAR[12:30-16:05] MIE[12:30-16:05] JUE[13:25-16:05]"
-        }
-      ]
-    },
-    {
-      "codigo": "IC8068",
-      "nombre": "Diseño de juegos",
-      "creditos": 3,
-      "grupos": [
-        {
-          "grupo": 50,
-          "profesor": "ROJAS VEGA DIEGO",
-          "modalidad": "Virtual",
-          "horario": "LUN[07:55-11:30] MAR[07:55-11:30] MIE[07:55-10:35]"
         }
       ]
     }

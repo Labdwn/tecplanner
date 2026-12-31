@@ -30,6 +30,12 @@
           "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
         },
         {
+          "grupo": 5,
+          "profesor": "MORA CASASOLA MARIA FERNANDA",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-16:50]"
+        },
+        {
           "grupo": 4,
           "profesor": "OVIEDO UGALDE NORBERTO",
           "modalidad": "Semipresencial",
@@ -47,43 +53,6 @@
           "profesor": "ALVARADO SOLANO ANDY",
           "modalidad": "Regular",
           "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
-        }
-      ]
-    },
-    {
-      "codigo": "MA1102",
-      "nombre": "Cálculo diferencial e integral",
-      "creditos": 4,
-      "grupos": [
-        {
-          "grupo": 5,
-          "profesor": "BLANCO BENAMBURG RANDALL",
-          "modalidad": "Regular",
-          "horario": "MAR[13:00-17:50] MIE[13:00-17:50] JUE[13:00-16:50]"
-        },
-        {
-          "grupo": 1,
-          "profesor": "CORDERO QUIROS MARCIAL",
-          "modalidad": "Regular",
-          "horario": "MAR[15:00-19:50] MIE[15:00-19:50] JUE[15:00-18:50]"
-        },
-        {
-          "grupo": 4,
-          "profesor": "MORA PICADO LUIS FERNANDO",
-          "modalidad": "Semipresencial",
-          "horario": "MAR[13:00-17:50] MIE[13:00-17:50] JUE[13:00-16:50]"
-        },
-        {
-          "grupo": 3,
-          "profesor": "QUESADA VILLALOBOS LOURDES",
-          "modalidad": "Regular",
-          "horario": "MAR[07:30-12:20] MIE[07:30-12:20] JUE[07:30-11:20]"
-        },
-        {
-          "grupo": 2,
-          "profesor": "SANCHEZ FERNANDEZ IVONNE",
-          "modalidad": "Semipresencial",
-          "horario": "MAR[07:30-12:20] MIE[07:30-12:20] JUE[07:30-11:20]"
         }
       ]
     },
@@ -109,6 +78,43 @@
           "profesor": "MARIN SANCHEZ MARIO",
           "modalidad": "Semipresencial",
           "horario": "MAR[13:00-16:50] MIE[13:00-16:50] JUE[13:00-15:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "MA1102",
+      "nombre": "Cálculo diferencial e integral",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "CORDERO QUIROS MARCIAL",
+          "modalidad": "Regular",
+          "horario": "MAR[15:00-19:50] MIE[15:00-19:50] JUE[15:00-18:50]"
+        },
+        {
+          "grupo": 4,
+          "profesor": "MORA PICADO LUIS FERNANDO",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[13:00-17:50] MIE[13:00-17:50] JUE[13:00-16:50]"
+        },
+        {
+          "grupo": 5,
+          "profesor": "PARRA SALAZAR EDWARD",
+          "modalidad": "Regular",
+          "horario": "MAR[13:00-17:50] MIE[13:00-17:50] JUE[13:00-16:50]"
+        },
+        {
+          "grupo": 3,
+          "profesor": "QUESADA VILLALOBOS LOURDES",
+          "modalidad": "Regular",
+          "horario": "MAR[07:30-12:20] MIE[07:30-12:20] JUE[07:30-11:20]"
+        },
+        {
+          "grupo": 2,
+          "profesor": "SANCHEZ FERNANDEZ IVONNE",
+          "modalidad": "Semipresencial",
+          "horario": "MAR[07:30-12:20] MIE[07:30-12:20] JUE[07:30-11:20]"
         }
       ]
     },
@@ -183,19 +189,6 @@
         {
           "grupo": 1,
           "profesor": "RAMIREZ ARCE GREIVIN",
-          "modalidad": "Regular",
-          "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
-        }
-      ]
-    },
-    {
-      "codigo": "MA1303",
-      "nombre": "Matemática básica para administración",
-      "creditos": 4,
-      "grupos": [
-        {
-          "grupo": 1,
-          "profesor": "RAMOS MARIN SIGURD",
           "modalidad": "Regular",
           "horario": "MAR[07:30-11:20] MIE[07:30-11:20] JUE[07:30-10:20]"
         }

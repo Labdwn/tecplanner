@@ -1,0 +1,75 @@
+{
+  "codigoEscuela": "MRN",
+  "nombreEscuela": "AREA ACADEMICA AGROFORESTAL",
+  "codigoSede": "CA",
+  "nombreSede": "CAMPUS TECNOLOGICO CENTRAL CARTAGO",
+  "anio": 2027,
+  "periodo": "1",
+  "cursos": [
+    {
+      "codigo": "MR1102",
+      "nombre": "Inferencia estadística",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "ARIAS AGUILAR  DAGOBERTO",
+          "modalidad": "Semipresencial",
+          "horario": "SAB[08:30-12:20]"
+        }
+      ]
+    },
+    {
+      "codigo": "MR2515",
+      "nombre": "Aspectos moleculares de la fitopatología",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "MENDEZ ALVAREZ DAWA",
+          "modalidad": "Semipresencial",
+          "horario": "SAB[13:00-16:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "MR1103",
+      "nombre": "Administración y manejo sostenible de recursos naturales",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "TORRES CONTRERAS ANGELICA",
+          "modalidad": "Semipresencial",
+          "horario": "SAB[13:00-16:50]"
+        }
+      ]
+    },
+    {
+      "codigo": "MR2802",
+      "nombre": "Proyecto de graduación II",
+      "creditos": 6,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "TORRES CONTRERAS ANGELICA",
+          "modalidad": "Semipresencial",
+          "horario": "SAB[07:30-11:20]"
+        }
+      ]
+    },
+    {
+      "codigo": "MR2533",
+      "nombre": "Técnicas de identificación y valoración del daño ambiental",
+      "creditos": 4,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": "ZUÑIGA GARITA IGOR",
+          "modalidad": "Semipresencial",
+          "horario": "SAB[08:30-12:20]"
+        }
+      ]
+    }
+  ]
+}

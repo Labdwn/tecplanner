@@ -1,0 +1,29 @@
+{
+  "codigoEscuela": "SHO",
+  "nombreEscuela": "ESCUELA DE INGENIERIA EN SEGURIDAD LABORAL E HIGIENE AMBIENTAL",
+  "codigoSede": "CA",
+  "nombreSede": "CAMPUS TECNOLOGICO CENTRAL CARTAGO",
+  "anio": 2027,
+  "periodo": "1",
+  "cursos": [
+    {
+      "codigo": "SO4604",
+      "nombre": "Seguridad y salud ocupacional",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 1,
+          "profesor": null,
+          "modalidad": "Regular",
+          "horario": "LUN[07:30-10:20]"
+        },
+        {
+          "grupo": 4,
+          "profesor": null,
+          "modalidad": "Regular",
+          "horario": "MIE[13:00-15:50]"
+        }
+      ]
+    }
+  ]
+}

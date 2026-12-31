@@ -20,6 +20,19 @@
       ]
     },
     {
+      "codigo": "PI1402",
+      "nombre": "Logística y administración de la cadena de abastecimiento",
+      "creditos": 3,
+      "grupos": [
+        {
+          "grupo": 50,
+          "profesor": "RODRIGUEZ GONZALEZ LUIS ELADIO",
+          "modalidad": "Virtual",
+          "horario": "MAR[07:55-11:30] MIE[07:55-11:30] JUE[12:30-15:10]"
+        }
+      ]
+    },
+    {
       "codigo": "PI5708",
       "nombre": "Gestión por procesos",
       "creditos": 4,

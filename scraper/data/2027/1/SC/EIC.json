@@ -77,7 +77,7 @@
           "grupo": 59,
           "profesor": "ROJAS MARIN ANGIE",
           "modalidad": "Regular",
-          "horario": "MIE[07:00-09:40]"
+          "horario": "MIE[17:05-19:45]"
         },
         {
           "grupo": 52,
@@ -111,7 +111,7 @@
           "horario": "MIE[17:05-18:50]"
         },
         {
-          "grupo": 54,
+          "grupo": 53,
           "profesor": "JAEN ESPAÑA ADRIAN",
           "modalidad": "Virtual",
           "horario": "JUE[09:45-11:30]"
@@ -123,13 +123,7 @@
           "horario": "LUN[09:45-11:30]"
         },
         {
-          "grupo": 53,
-          "profesor": "MORA BENAVIDES BERENICE",
-          "modalidad": "Regular",
-          "horario": "MIE[09:45-11:30]"
-        },
-        {
-          "grupo": 55,
+          "grupo": 54,
           "profesor": "MORA BENAVIDES BERENICE",
           "modalidad": "Virtual",
           "horario": "JUE[17:05-18:50]"

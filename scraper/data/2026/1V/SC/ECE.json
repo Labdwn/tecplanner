@@ -20,19 +20,6 @@
       ]
     },
     {
-      "codigo": "QU1107",
-      "nombre": "Química básica II",
-      "creditos": 3,
-      "grupos": [
-        {
-          "grupo": 50,
-          "profesor": "ARIAS ALPIZAR KEVIN RICARDO",
-          "modalidad": "Grupo RN",
-          "horario": "LUN[07:55-11:30] MAR[07:55-11:30] MIE[07:55-10:35]"
-        }
-      ]
-    },
-    {
       "codigo": "MA0101",
       "nombre": "Matemática general",
       "creditos": 2,
@@ -48,19 +35,6 @@
           "profesor": "SABORIO CORDERO NATALIA",
           "modalidad": "Semipresencial",
           "horario": "LUN[07:55-11:30] MAR[07:55-11:30] MIE[07:55-11:30] JUE[07:55-09:40]"
-        }
-      ]
-    },
-    {
-      "codigo": "MA1403",
-      "nombre": "Matemática discreta",
-      "creditos": 4,
-      "grupos": [
-        {
-          "grupo": 50,
-          "profesor": "GONZALEZ VARGAS KARINA",
-          "modalidad": "Semipresencial",
-          "horario": "LUN[07:55-11:30] MAR[07:55-11:30] MIE[07:55-10:35]"
         }
       ]
     },
