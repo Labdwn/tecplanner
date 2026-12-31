@@ -2666,3 +2666,9 @@ body { background: var(--bg-color); }
 #btnEditCursando.active-cursando svg, #btnEditAprobado.active-aprobado svg { stroke: #fff !important; }
 .hud-row-bottom .stats-info { margin: 0 6px; }
 @media (max-width: 760px) { .hud-panel .hud-row-bottom { flex-wrap: nowrap; overflow-x: auto; } .hud-row-bottom > * { flex: 0 0 auto; } }
+
+/* Logos de universidades (archivos en img/) */
+.uni-logo { display: flex; align-items: center; justify-content: center; height: 96px; padding: 10px; background: #fff; border-radius: 8px; }
+.uni-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.uni-tab { flex-direction: row; align-items: center; gap: 8px; }
+.uni-mini { height: 22px; max-width: 60px; object-fit: contain; background: #fff; border-radius: 3px; padding: 2px; }

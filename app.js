@@ -3395,13 +3395,13 @@ function renderIndexView() {
     const features = document.getElementById('homeFeatures');
     if (features) {
         features.innerHTML = [
-            ['tec', 'Tecnológico de Costa Rica', '🌳'],
-            ['ucr', 'Universidad de Costa Rica', '📚'],
-            ['una', 'Universidad Nacional', '🎓'],
-        ].map(([u, nombre, icono]) => {
+            ['tec', 'Tecnológico de Costa Rica'],
+            ['ucr', 'Universidad de Costa Rica'],
+            ['una', 'Universidad Nacional'],
+        ].map(([u, nombre]) => {
             const n = document.querySelectorAll(`#panel-${u} .major-card`).length;
             return `<div class="home-feature-card home-feature-big" onclick="abrirCatalogo('${u}')">
-                <div class="hfc-icon">${icono}</div>
+                <div class="uni-logo"><img src="img/${u}.png" alt="Logo ${u.toUpperCase()}" onerror="this.parentNode.remove()"></div>
                 <div class="hfc-title">${u.toUpperCase()}</div>
                 <div class="hfc-desc">${nombre}</div>
                 <div class="hfc-cta">${n} ${n === 1 ? 'carrera' : 'carreras'} →</div>
