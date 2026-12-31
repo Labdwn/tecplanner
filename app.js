@@ -74,19 +74,27 @@ document.querySelectorAll('.major-card').forEach(card => {
     if (!data) { console.error('Falta careers_information.' + careerKey); card.style.display = 'none'; return; }
 
     const parts = [
-        `Código ${data.plan}`,
+        data.plan && data.plan !== '0' ? `Plan ${data.plan}` : null,
         data.grado,
         data.modalidad
     ].filter(Boolean);
 
     card.innerHTML = `
         <div class="major-icon">${data.icon}</div>
-        <div class="major-title">${data.name}</div>
+        <div class="major-title">${data.name.replace(/\s*(UCR|\(UNA\))$/, '')}</div>
         <div class="major-desc">${parts.join(' | ')}</div>
     `;
 
     card.onclick = () => selectMajor(careerKey, data.name.toUpperCase());
 });
+
+const UNIVERSIDAD_POR_CARRERA = { medicina: 'UCR', matematica: 'UCR', microbiologia: 'UCR', biotec_una: 'UNA' };
+function universidadDe(key) { return UNIVERSIDAD_POR_CARRERA[key] || 'TEC'; }
+
+function mostrarUniversidad(uni) {
+    document.querySelectorAll('.uni-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.uni === uni)));
+    document.querySelectorAll('.uni-panel').forEach(p => p.hidden = p.id !== `panel-${uni}`);
+}
 
 // Rellena la lista de carreras en el modal "Acerca de"
 document.addEventListener('DOMContentLoaded', () => {
@@ -112,7 +120,6 @@ function bootSystem() {
 
 // Llamado al hacer clic en una tarjeta de carrera
 function selectMajor(majorKey, titleText) {
-    document.getElementById('majorSelectionOverlay').style.display = 'none';
     localStorage.setItem('TecPlanner_ActiveMajor', majorKey);
 
     if (typeof umami !== 'undefined') {
@@ -130,7 +137,7 @@ function selectMajor(majorKey, titleText) {
 // Carga el plan de estudios de una carrera y arranca la app
 function loadMajor(majorKey, titleText) {
     currentMajor = majorKey;
-    document.getElementById('hudTitle').innerText = `TEC // ${titleText}`;
+    document.getElementById('hudTitle').innerText = `${universidadDe(majorKey)} · ${titleText.replace(/\s*(UCR|\(UNA\))$/i, '')}`;
     coursesDB = JSON.parse(JSON.stringify(curriculums[majorKey]));
 
     init();
@@ -142,6 +149,8 @@ function loadMajor(majorKey, titleText) {
 function resetMajor() {
     if (confirm('¿Estás seguro de cambiar de carrera? Esto ocultará tu progreso actual (no se borrará, solo se guardará internamente).')) {
         localStorage.removeItem('TecPlanner_ActiveMajor');
+        localStorage.setItem('TecPlanner_LastMode', 'catalogo');
+        history.replaceState(null, '', '#/catalogo');
         location.reload();
     }
 }
@@ -243,9 +252,9 @@ function showCurriculumMismatchModal(huerfanos, savedVersion, currentVersion) {
     modal.onclick        = (e) => { if (e.target === modal) modal.remove(); };
 
     const rows = huerfanos.map(c => `
-        <div style="padding:8px 12px; border-bottom:1px solid #27272a; font-size:0.85rem;">
+        <div style="padding:8px 12px; border-bottom:1px solid #2c3848; font-size:0.85rem;">
             <span style="color:var(--accent); font-weight:700;">${c.id}</span>
-            <span style="color:#fff; margin-left:6px;">${c.name || ''}</span>
+            <span style="color:#e5e7eb; margin-left:6px;">${c.name || ''}</span>
             ${hasSem(c.userSem) ? `<span style="color:var(--text-dim); margin-left:6px;">(S${c.userSem})</span>` : ''}
         </div>`).join('');
 
@@ -258,17 +267,17 @@ function showCurriculumMismatchModal(huerfanos, savedVersion, currentVersion) {
             <div class="modal-body">
                 <div style="background:rgba(245,158,11,0.08); border-left:4px solid #f59e0b; padding:14px;
                             border-radius:6px; font-size:0.88rem; color:var(--text-dim); line-height:1.6;">
-                    Tu malla de <strong style="color:#fff;">${MAJOR_TITLES[currentMajor] || currentMajor}</strong> cambió de versión
+                    Tu malla de <strong style="color:#e5e7eb;">${MAJOR_TITLES[currentMajor] || currentMajor}</strong> cambió de versión
                     (guardada: ${savedVersion || 'desconocida'} → actual: ${currentVersion}).
                     Los siguientes cursos que tenías guardados ya no están en el plan vigente, por lo que no aparecen en tu árbol,
-                    pero <strong style="color:#fff;">tu progreso no se borró</strong>. Te recomendamos exportar un respaldo antes de seguir.
+                    pero <strong style="color:#e5e7eb;">tu progreso no se borró</strong>. Te recomendamos exportar un respaldo antes de seguir.
                 </div>
-                <div style="background:#09090b; border:1px solid #333; border-radius:6px; margin-top:14px; max-height:220px; overflow-y:auto;">
+                <div style="background:#141a23; border:1px solid #2c3848; border-radius:6px; margin-top:14px; max-height:220px; overflow-y:auto;">
                     ${rows}
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-modal btn-cancel" onclick="exportJSON()">💾 Exportar respaldo</button>
+                <button class="btn-modal btn-cancel" onclick="exportJSON()">Exportar respaldo</button>
                 <button class="btn-modal btn-confirm" onclick="this.closest('.modal-overlay').remove()">Entendido</button>
             </div>
         </div>`;
@@ -349,12 +358,12 @@ function confirmReset() {
     modal.innerHTML = `
         <div class="modal-content" style="width: 500px; max-width: 90vw;">
             <div class="modal-header">
-                <div class="modal-title-code" style="color: #ef4444;">⚠️ REINICIAR TODO</div>
+                <div class="modal-title-code" style="color: #f15e5e;">⚠️ REINICIAR TODO</div>
                 <div class="modal-title-name">¿Estás completamente seguro?</div>
             </div>
             <div class="modal-body">
                 <div style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-                    <p style="margin: 0 0 15px 0; font-weight: 700; color: #ef4444; font-size: 1.1rem;">Esta acción es IRREVERSIBLE</p>
+                    <p style="margin: 0 0 15px 0; font-weight: 700; color: #f15e5e; font-size: 1.1rem;">Esta acción es IRREVERSIBLE</p>
                     <p style="margin: 0; line-height: 1.6; color: var(--text-main);">Se eliminarán permanentemente:</p>
                     <ul style="margin: 10px 0 0 20px; line-height: 1.8; color: var(--text-dim);">
                         <li>Todos los semestres planificados</li>
@@ -366,11 +375,11 @@ function confirmReset() {
                 </div>
                 <div style="background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px;">
                     <p style="margin: 0; color: var(--text-main); font-size: 0.95rem;">
-                        💡 <strong>Tip:</strong> Si solo quieres cambiar de carrera, usa el botón
+                        <strong>Tip:</strong> Si solo quieres cambiar de carrera, usa el botón
                         <strong style="color: var(--accent);">"CAMBIAR CARRERA"</strong> en tu perfil.
                     </p>
                 </div>
-                <div style="margin-top: 25px; padding: 15px; background: #09090b; border-radius: 8px; border: 1px solid #333;">
+                <div style="margin-top: 25px; padding: 15px; background: #141a23; border-radius: 8px; border: 1px solid #2c3848;">
                     <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none;">
                         <input type="checkbox" id="confirmCheckbox" style="width: 20px; height: 20px; cursor: pointer;">
                         <span style="color: var(--text-main); font-size: 0.95rem;">Entiendo que esta acción no se puede deshacer</span>
@@ -426,7 +435,7 @@ function resetEverything(modal) {
         <div class="modal-content" style="width: 400px; max-width: 90vw; text-align: center;">
             <div class="modal-body" style="padding: 40px 30px;">
                 <div style="font-size: 4rem; margin-bottom: 20px;">✅</div>
-                <h2 style="margin: 0 0 15px 0; color: #10b981; font-size: 1.8rem;">¡Reinicio Completo!</h2>
+                <h2 style="margin: 0 0 15px 0; color: #5ff1c0; font-size: 1.8rem;">¡Reinicio Completo!</h2>
                 <p style="margin: 0; color: var(--text-dim); font-size: 1rem; line-height: 1.6;">
                     Todos tus datos han sido eliminados.<br>
                     La página se recargará en <span id="countdown">3</span> segundos...
@@ -481,14 +490,14 @@ function showBackupReminderToast() {
     toast.id = 'backupReminderToast';
     toast.style.cssText = `
         position: fixed; bottom: 90px; right: 20px; z-index: 4500;
-        background: #18181b; border: 1px solid #333; border-left: 4px solid #10b981;
+        background: #19181c; border: 1px solid #333; border-left: 4px solid #10b981;
         border-radius: 8px; padding: 16px 18px; width: 300px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.6); animation: slideUp 0.3s ease;
-        font-family: 'Rajdhani', sans-serif;
+        font-family: 'Inter', system-ui, sans-serif;
     `;
     toast.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-            <div style="font-weight:700; color:#fff; font-size:0.95rem;">💾 Respaldo de tu plan</div>
+            <div style="font-weight:700; color:#e5e7eb; font-size:0.95rem;">Respaldo de tu plan</div>
             <button onclick="dismissBackupReminder()"
                     style="background:none; border:none; color:var(--text-dim); font-size:1.2rem; cursor:pointer; line-height:1; padding:0;">×</button>
         </div>
@@ -497,14 +506,14 @@ function showBackupReminderToast() {
         </div>
         <div style="display:flex; gap:10px;">
             <button onclick="dismissBackupReminder()"
-                    style="flex:1; background:transparent; border:1px solid #444; color:var(--text-dim); padding:8px;
-                           border-radius:6px; cursor:pointer; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.8rem;">
+                    style="flex:1; background:transparent; border:1px solid #2c3848; color:var(--text-dim); padding:8px;
+                           border-radius:6px; cursor:pointer; font-family:'Inter', system-ui, sans-serif; font-weight:700; font-size:0.8rem;">
                 Ahora no
             </button>
             <button onclick="exportJSON(); dismissBackupReminder();"
                     style="flex:1; background:#10b981; border:none; color:#000; padding:8px;
-                           border-radius:6px; cursor:pointer; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.8rem;">
-                💾 Descargar
+                           border-radius:6px; cursor:pointer; font-family:'Inter', system-ui, sans-serif; font-weight:700; font-size:0.8rem;">
+                Descargar
             </button>
         </div>`;
 
@@ -559,12 +568,12 @@ function renderGrid() {
                 : '';
 
             const retryBadge = c.isRetry
-            ? `<div style="position:absolute;top:-8px;right:-8px;background:#f59e0b;color:#000;font-size:0.6rem;padding:2px 5px;border-radius:8px;font-weight:bold;">🔄 Intento</div>
+            ? `<div style="position:absolute;top:-8px;right:-8px;background:#f59e0b;color:#000;font-size:0.6rem;padding:2px 5px;border-radius:8px;font-weight:bold;">Intento</div>
             <button onclick="event.stopPropagation(); deleteRetryCourse('${c.id}')" title="Eliminar este intento"
                     style="position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:#ef4444;color:#fff;
-                        border:2px solid #18181b;padding:3px 10px;border-radius:12px;display:flex;align-items:center;gap:4px;
+                        border:2px solid #2c3848;padding:3px 10px;border-radius:12px;display:flex;align-items:center;gap:4px;
                         font-size:0.68rem;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(239,68,68,0.6);
-                        font-family:'Rajdhani',sans-serif;white-space:nowrap;">🗑 Eliminar</button>`
+                        font-family:'Inter', system-ui, sans-serif;white-space:nowrap;">Eliminar</button>`
             : '';
             const node       = document.createElement('div');
             const nodeStatus = c.status || 'pendiente';
@@ -884,7 +893,7 @@ function searchCourse(query) {
 
     if (resultsEl) {
         resultsEl.style.display = 'block';
-        resultsEl.textContent   = matchCount === 0 ? '❌ Sin resultados' : `🔎 ${matchCount} resultado${matchCount !== 1 ? 's' : ''}`;
+        resultsEl.textContent   = matchCount === 0 ? '❌ Sin resultados' : `${matchCount} resultado${matchCount !== 1 ? 's' : ''}`;
         resultsEl.style.color   = matchCount === 0 ? '#ef4444' : 'var(--filter-selected)';
     }
 }
@@ -1065,9 +1074,9 @@ function otroEnfasis() {
 
 // Retorna el nombre legible de un énfasis dado su clave
 function nombreEnfasis(key) {
-    if (key === 'forestal_manejoYproduccion')        return '🌳 Manejo y Producción';
-    if (key === 'forestal_conservacionYrestauracion') return '🍃 Conservación y Restauración';
-    return '🌲 Forestal (genérico)';
+    if (key === 'forestal_manejoYproduccion')        return 'Manejo y Producción';
+    if (key === 'forestal_conservacionYrestauracion') return 'Conservación y Restauración';
+    return 'Forestal (genérico)';
 }
 
 // Actualiza los botones de énfasis en el HUD según la carrera activa
@@ -1083,12 +1092,12 @@ function renderEnfasisBtn() {
     btnO.style.display = tieneEnfasis ? 'flex' : 'none';
 
     if (tieneEnfasis) {
-        btnE.innerHTML = `${nombreEnfasis(currentMajor).split(' ')[0]} ÉNFASIS`;
+        btnE.querySelector('span').textContent = `${nombreEnfasis(currentMajor).split(' ')[0]} ÉNFASIS`;
         btnE.title     = `Énfasis activo: ${nombreEnfasis(currentMajor)} · Clic para cambiar`;
-        btnO.innerHTML = `🔀 ${nombreEnfasis(otroEnfasis()).split(' ')[0]} VER`;
+        btnO.querySelector('span').textContent = `${nombreEnfasis(otroEnfasis()).split(' ')[0]} VER`;
         btnO.title     = `Ver cursos de: ${nombreEnfasis(otroEnfasis())}`;
     } else {
-        btnE.innerHTML = '🌿 ÉNFASIS';
+        btnE.querySelector('span').textContent = 'ÉNFASIS';
         btnE.title     = 'Seleccioná tu énfasis';
     }
 }
@@ -1100,7 +1109,7 @@ function openEnfasisModal() {
     const cardStyle = (key) => {
         const isActivo = activo === key;
         const color    = key === 'forestal_manejoYproduccion' ? '#10b981' : '#3b82f6';
-        return `background:#09090b; border:2px solid ${isActivo ? color : '#333'};
+        return `background:#0d0c0f; border:2px solid ${isActivo ? color : '#333'};
                 border-left:4px solid ${color}; border-radius:8px; padding:18px;
                 cursor:pointer; transition:all 0.2s;
                 ${isActivo ? `box-shadow:0 0 15px ${color}33;` : ''}`;
@@ -1123,33 +1132,33 @@ function openEnfasisModal() {
     modal.innerHTML = `
         <div class="modal-content" style="width:520px;">
             <div class="modal-header">
-                <div class="modal-title-code" style="color:#10b981;">🌲 ING. FORESTAL</div>
+                <div class="modal-title-code" style="color:#5ff1c0;">ING. FORESTAL</div>
                 <div class="modal-title-name">Seleccioná tu énfasis</div>
             </div>
             <div class="modal-body" style="gap:16px;">
                 <div style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.2);
                             border-radius:6px; padding:12px; font-size:0.88rem; color:var(--text-dim);">
-                    💡 El progreso de los bloques 1-5 se conserva al cambiar de énfasis.
+                    El progreso de los bloques 1-5 se conserva al cambiar de énfasis.
                     Los bloques 6-10 son propios de cada énfasis y se guardan por separado.
                 </div>
                 <div style="display:flex; flex-direction:column; gap:12px;">
                     <div onclick="selectEnfasis('forestal_manejoYproduccion')" style="${cardStyle('forestal_manejoYproduccion')}">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <span style="font-weight:700; color:#fff; font-size:1.05rem;">🌳 Manejo y Producción Forestal</span>
+                            <span style="font-weight:700; color:#e5e7eb; font-size:1.05rem;">Manejo y Producción Forestal</span>
                             ${badge('forestal_manejoYproduccion')}
                         </div>
                         <div style="color:var(--text-dim); font-size:0.83rem;">Aprovechamiento · Manufactura · Plantaciones · Mercadeo forestal</div>
                     </div>
                     <div onclick="selectEnfasis('forestal_conservacionYrestauracion')" style="${cardStyle('forestal_conservacionYrestauracion')}">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <span style="font-weight:700; color:#fff; font-size:1.05rem;">🍃 Conservación y Restauración</span>
+                            <span style="font-weight:700; color:#e5e7eb; font-size:1.05rem;">Conservación y Restauración</span>
                             ${badge('forestal_conservacionYrestauracion')}
                         </div>
                         <div style="color:var(--text-dim); font-size:0.83rem;">Restauración ecológica · Fauna silvestre · Impacto ambiental</div>
                     </div>
                     ${activo ? `
                     <div onclick="selectEnfasis('forestal')"
-                         style="background:#09090b; border:1px dashed #444; border-radius:8px;
+                         style="background:#141a23; border:1px dashed #2c3848; border-radius:8px;
                                 padding:12px; cursor:pointer; text-align:center; transition:all 0.2s;"
                          onmouseover="this.style.borderColor='#666'" onmouseout="this.style.borderColor='#444'">
                         <span style="color:#555; font-size:0.85rem;">✕ Quitar énfasis · volver al plan genérico (bloques 1-5)</span>
@@ -1192,7 +1201,7 @@ function selectEnfasis(majorKey) {
     }
 
     const title = MAJOR_TITLES[majorKey] || majorKey.toUpperCase();
-    document.getElementById('hudTitle').innerText = `TEC // ${title}`;
+    document.getElementById('hudTitle').innerText = `${universidadDe(majorKey)} · ${title}`;
 
     saveToLocal();
     renderGrid();
@@ -1232,7 +1241,7 @@ function openOtroEnfasisPanel() {
     });
 
     const statusColor = (s) => s === 'aprobado' ? '#10b981' : s === 'cursando' ? '#06b6d4' : '#555';
-    const statusLabel = (s) => s === 'aprobado' ? '✅ Aprobado' : s === 'cursando' ? '⚡ Cursando' : '⬜ Pendiente';
+    const statusLabel = (s) => s === 'aprobado' ? '✅ Aprobado' : s === 'cursando' ? 'Cursando' : '⬜ Pendiente';
 
     const totalCreds = otroPlan.reduce((s, c) => s + c.cred, 0);
     const exclCreds  = exclusivos.reduce((s, c) => s + c.cred, 0);
@@ -1244,14 +1253,14 @@ function openOtroEnfasisPanel() {
             <div style="margin-bottom:16px;">
                 <div style="font-size:0.75rem; color:var(--accent); text-transform:uppercase;
                             letter-spacing:1px; font-weight:700; margin-bottom:8px; padding-left:4px;">Bloque ${blk}</div>
-                <div style="background:#09090b; border:1px solid #27272a; border-radius:6px; overflow:hidden;">`;
+                <div style="background:#141a23; border:1px solid #2c3848; border-radius:6px; overflow:hidden;">`;
         bloques[blk].forEach((c, i) => {
             const borderTop = i > 0 ? 'border-top:1px solid #1a1a1a;' : '';
             tablasHtml += `
                 <div style="display:grid; grid-template-columns:1fr 40px 80px 100px; gap:8px; align-items:center; padding:10px 14px; ${borderTop}">
                     <div>
                         <div style="font-size:0.72rem; color:var(--accent); font-weight:700;">${c.id}</div>
-                        <div style="font-size:0.88rem; color:#fff;">${c.name}</div>
+                        <div style="font-size:0.88rem; color:#e5e7eb;">${c.name}</div>
                     </div>
                     <div style="text-align:center; font-size:0.8rem; color:#555;">${c.cred} cr</div>
                     <div style="text-align:center; font-size:0.75rem; color:#555;">Bloque ${c.block}</div>
@@ -1277,23 +1286,23 @@ function openOtroEnfasisPanel() {
                 <button onclick="document.getElementById('otroEnfasisModal').remove()"
                         style="background:none; border:none; color:var(--text-dim); font-size:1.5rem; cursor:pointer; line-height:1; padding:0 4px;">×</button>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:#27272a; border-bottom:1px solid #27272a;">
-                <div style="background:#121214; padding:14px; text-align:center;">
-                    <div style="font-size:1.4rem; font-weight:700; color:#fff;">${totalCreds}</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:#19212c; border-bottom:1px solid #2c3848;">
+                <div style="background:#141a23; padding:14px; text-align:center;">
+                    <div style="font-size:1.4rem; font-weight:700; color:#e5e7eb;">${totalCreds}</div>
                     <div style="font-size:0.7rem; color:#555; text-transform:uppercase; margin-top:2px;">Créditos totales</div>
                 </div>
-                <div style="background:#121214; padding:14px; text-align:center;">
+                <div style="background:#141a23; padding:14px; text-align:center;">
                     <div style="font-size:1.4rem; font-weight:700; color:var(--accent);">${exclCreds}</div>
                     <div style="font-size:0.7rem; color:#555; text-transform:uppercase; margin-top:2px;">Créditos exclusivos</div>
                 </div>
-                <div style="background:#121214; padding:14px; text-align:center;">
-                    <div style="font-size:1.4rem; font-weight:700; color:#10b981;">${aprobCreds}</div>
+                <div style="background:#141a23; padding:14px; text-align:center;">
+                    <div style="font-size:1.4rem; font-weight:700; color:#5ff1c0;">${aprobCreds}</div>
                     <div style="font-size:0.7rem; color:#555; text-transform:uppercase; margin-top:2px;">Aprobados en este énfasis</div>
                 </div>
             </div>
             <div style="overflow-y:auto; flex:1; min-height:0; padding:20px 28px;">
                 <div style="font-size:0.78rem; color:#555; margin-bottom:16px; padding:10px 12px;
-                            background:#09090b; border-radius:6px; border:1px dashed #333;">
+                            background:#141a23; border-radius:6px; border:1px dashed #2c3848;">
                     Mostrando solo los cursos exclusivos de este énfasis (bloques 6-10).
                     Los bloques 1-5 son comunes y ya los ves en tu árbol principal.
                 </div>
@@ -1326,13 +1335,13 @@ function buildEnfasisColumn() {
 
     col.innerHTML = `
         <div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px 10px; position:sticky; top:40px;">
-            <div style="width:2px; height:40px; background:linear-gradient(to bottom, #333, ${tieneEnfasis ? colorActivo : 'var(--accent)'}); border-radius:2px;"></div>
-            <div style="background:${tieneEnfasis ? colorActivo + '18' : 'rgba(130,87,230,0.08)'};
+            <div style="width:2px; height:40px; background:linear-gradient(to bottom, #1e2835, ${tieneEnfasis ? colorActivo : 'var(--accent)'}); border-radius:2px;"></div>
+            <div style="background:${tieneEnfasis ? colorActivo + '18' : 'rgba(126,166,217,0.08)'};
                         border:2px solid ${tieneEnfasis ? colorActivo : 'var(--accent)'};
                         border-radius:12px; padding:18px 14px; text-align:center;
-                        box-shadow: 0 0 20px ${tieneEnfasis ? colorActivo + '33' : 'rgba(130,87,230,0.2)'}; min-width:140px;">
+                        box-shadow: 0 0 20px ${tieneEnfasis ? colorActivo + '33' : 'rgba(126,166,217,0.2)'}; min-width:140px;">
                 <div style="font-size:1.4rem; margin-bottom:8px;">
-                    ${tieneEnfasis ? (currentMajor === 'forestal_manejoYproduccion' ? '🌳' : '🍃') : '🌿'}
+                    ${tieneEnfasis ? (currentMajor === 'forestal_manejoYproduccion' ? '' : '') : ''}
                 </div>
                 <div style="font-size:0.7rem; color:#555; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
                     ${tieneEnfasis ? 'Énfasis activo' : 'Bifurcación'}
@@ -1343,23 +1352,23 @@ function buildEnfasisColumn() {
                 ${tieneEnfasis ? `
                 <button onclick="openEnfasisModal()"
                         style="background:transparent; border:1px solid ${colorActivo}; color:${colorActivo};
-                               padding:5px 12px; border-radius:6px; cursor:pointer; font-family:'Rajdhani',sans-serif;
+                               padding:5px 12px; border-radius:6px; cursor:pointer; font-family:'Inter', system-ui, sans-serif;
                                font-weight:700; font-size:0.75rem; width:100%; transition:all 0.2s;"
                         onmouseover="this.style.background='${colorActivo}22'"
                         onmouseout="this.style.background='transparent'">Cambiar</button>` : `
                 <div style="display:flex; flex-direction:column; gap:8px;">
                     <button onclick="selectEnfasis('forestal_manejoYproduccion')"
-                            style="background:rgba(16,185,129,0.08); border:1px solid #10b981; color:#10b981;
-                                   padding:7px 10px; border-radius:6px; cursor:pointer; font-family:'Rajdhani',sans-serif;
+                            style="background:rgba(16,185,129,0.08); border:1px solid #10b981; color:#5ff1c0;
+                                   padding:7px 10px; border-radius:6px; cursor:pointer; font-family:'Inter', system-ui, sans-serif;
                                    font-weight:700; font-size:0.75rem; width:100%; transition:all 0.2s;"
                             onmouseover="this.style.background='rgba(16,185,129,0.18)'"
-                            onmouseout="this.style.background='rgba(16,185,129,0.08)'">🌳 Manejo</button>
+                            onmouseout="this.style.background='rgba(16,185,129,0.08)'">Manejo</button>
                     <button onclick="selectEnfasis('forestal_conservacionYrestauracion')"
-                            style="background:rgba(59,130,246,0.08); border:1px solid #3b82f6; color:#3b82f6;
-                                   padding:7px 10px; border-radius:6px; cursor:pointer; font-family:'Rajdhani',sans-serif;
+                            style="background:rgba(59,130,246,0.08); border:1px solid #3b82f6; color:#5d97f2;
+                                   padding:7px 10px; border-radius:6px; cursor:pointer; font-family:'Inter', system-ui, sans-serif;
                                    font-weight:700; font-size:0.75rem; width:100%; transition:all 0.2s;"
                             onmouseover="this.style.background='rgba(59,130,246,0.18)'"
-                            onmouseout="this.style.background='rgba(59,130,246,0.08)'">🍃 Conservación</button>
+                            onmouseout="this.style.background='rgba(59,130,246,0.08)'">Conservación</button>
                 </div>`}
             </div>
             <div style="width:2px; height:40px; background:linear-gradient(to bottom, ${tieneEnfasis ? colorActivo : 'var(--accent)'}, #333); border-radius:2px;"></div>
@@ -1471,7 +1480,7 @@ function renderQuestLog() {
         if (sortedSems.length === 0) {
             html = `
                 <div style="text-align: center; padding: 40px; color: var(--text-dim);">
-                    <div style="font-size: 3rem; margin-bottom: 10px;">📅</div>
+                    <div style="font-size: 3rem; margin-bottom: 10px;"></div>
                     <div style="font-size: 1.1rem; margin-bottom: 5px;">No hay cursos planificados</div>
                     <div style="font-size: 0.9rem;">Haz click en un curso y asigna un semestre</div>
                 </div>`;
@@ -1480,7 +1489,7 @@ function renderQuestLog() {
                 const cursos   = sems[semNum];
                 const semInt   = Math.floor(parseFloat(semNum));
                 const isVerano = parseFloat(semNum) % 1 !== 0;
-                const semName  = isVerano ? `☀️ Verano ${semInt}` : `📖 Semestre ${semInt}`;
+                const semName  = isVerano ? `Verano ${semInt}` : `Semestre ${semInt}`;
 
                 const totalCreds  = cursos.reduce((s, c) => s + c.cred, 0);
                 const conNota     = cursos.filter(c => c.status === 'aprobado' && c.grade && c.grade.toString().trim() !== '');
@@ -1492,7 +1501,7 @@ function renderQuestLog() {
                 html += `<div class="ql-semester">`;
                 html += `
                     <div class="ql-sem-title" style="display:flex; justify-content:space-between; align-items:center;
-                                background: ${isVerano ? 'rgba(255, 107, 53, 0.1)' : 'rgba(130, 87, 230, 0.05)'};
+                                background: ${isVerano ? 'rgba(255, 107, 53, 0.1)' : 'rgba(126,166,217, 0.05)'};
                                 border-left: 3px solid ${isVerano ? '#ff6b35' : 'var(--accent)'};">
                         <span>${semName}</span>
                         <span style="display:flex; gap:10px; align-items:center; font-size:0.75rem; color:var(--text-dim); font-weight:600;">
@@ -1525,7 +1534,7 @@ function renderQuestLog() {
 
         Object.keys(blocks).sort((a, b) => parseInt(a) - parseInt(b)).forEach(blockNum => {
             html += `<div class="ql-semester">`;
-            html += `<div class="ql-sem-title" style="background: rgba(59, 130, 246, 0.05); border-left: 3px solid #3b82f6;">📚 Bloque ${blockNum} (TEC)</div>`;
+            html += `<div class="ql-sem-title" style="background: rgba(59, 130, 246, 0.05); border-left: 3px solid #3b82f6;">Bloque ${blockNum} (TEC)</div>`;
             blocks[blockNum].forEach(c => {
                 const userSemText = hasSem(c.userSem) ? `<span style="color: var(--accent); font-size: 0.75rem; margin-left: 8px;">(Planeado: S${c.userSem})</span>` : '';
                 let gradeClass = 'none', gradeText = '-';
@@ -1562,7 +1571,7 @@ function openPondModal() {
     if (semKeys.length === 0) {
         body.innerHTML = `
             <div style="text-align:center; padding:50px 20px; color:var(--text-dim);">
-                <div style="font-size:3rem; margin-bottom:12px;">📅</div>
+                <div style="font-size:3rem; margin-bottom:12px;"></div>
                 <div style="font-size:1.1rem;">No hay cursos planificados aún.</div>
             </div>`;
         document.getElementById('pondModalTotal').textContent = '—';
@@ -1586,7 +1595,7 @@ function openPondModal() {
         if (hayProm) { globalCreds += credConNota; globalSum += sumPond; }
 
         const isSummer = parseFloat(sem) % 1 !== 0;
-        const semLabel = isSummer ? `☀️ Verano ${Math.floor(parseFloat(sem))}` : `📖 Semestre ${sem}`;
+        const semLabel = isSummer ? `Verano ${Math.floor(parseFloat(sem))}` : `Semestre ${sem}`;
 
         html += `<div class="pond-sem-block">
             <div class="pond-sem-header">
@@ -1597,7 +1606,7 @@ function openPondModal() {
                     ${hayProm ? promSem.toFixed(2) : '—'}
                 </span>
             </div>
-            <div class="pond-course-row" style="background:#0d0d0f; border-top:1px solid #27272a;">
+            <div class="pond-course-row" style="background:#141a23; border-top:1px solid #2c3848;">
                 <span class="pond-col-header">Curso</span>
                 <span class="pond-col-header" style="text-align:center;">Cr</span>
                 <span class="pond-col-header" style="text-align:center;">Peso %</span>
@@ -1676,7 +1685,7 @@ function openBulkGrades() {
     if (cursando.length === 0) {
         body.innerHTML  = `
             <div style="text-align:center; padding: 40px; color: var(--text-dim);">
-                <div style="font-size: 3rem; margin-bottom: 12px;">🎓</div>
+                <div style="font-size: 3rem; margin-bottom: 12px;"></div>
                 <div style="font-size: 1.1rem;">No hay cursos marcados como <strong style="color: var(--status-cursando);">Cursando</strong>.</div>
             </div>`;
         subtitle.innerText = 'Sin cursos activos';
@@ -1701,17 +1710,17 @@ function openBulkGrades() {
         groups[key].forEach(c => {
             html += `
                 <div style="display: flex; align-items: center; gap: 12px;
-                            background: #09090b; border: 1px solid #333; border-left: 3px solid var(--status-cursando);
+                            background: #141a23; border: 1px solid #2c3848; border-left: 3px solid var(--status-cursando);
                             border-radius: 6px; padding: 12px 14px; margin-bottom: 8px;">
                     <div style="flex: 1; min-width: 0;">
                         <div style="font-size: 0.72rem; color: var(--accent); font-weight: 700;">${c.id}</div>
-                        <div style="font-size: 0.9rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.name}</div>
+                        <div style="font-size: 0.9rem; color: #e5e7eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.name}</div>
                         <div style="font-size: 0.72rem; color: #555; margin-top: 2px;">${c.cred} créditos</div>
                     </div>
                     <input type="number" id="bulk_${c.id}" value="${c.grade || ''}"
                            min="0" max="100" step="0.1" placeholder="0–100"
-                           style="width: 90px; background: #18181b; border: 1px solid #444; color: #fff;
-                                  padding: 10px; border-radius: 6px; font-family: 'Rajdhani', sans-serif;
+                           style="width: 90px; background: #19212c; border: 1px solid #2c3848; color: #e5e7eb;
+                                  padding: 10px; border-radius: 6px; font-family: 'Inter', system-ui, sans-serif;
                                   font-size: 1.1rem; text-align: center;"
                            oninput="highlightBulkInput(this)">
                 </div>`;
@@ -1784,13 +1793,13 @@ function toggleViewMode() {
         viewMode               = 'list';
         gameArea.style.display = 'none';
         listView.style.display = 'block';
-        btn.innerHTML          = '🌳 ÁRBOL';
+        btn.querySelector('span').textContent = 'Árbol';
         renderListView();
     } else {
         viewMode               = 'tree';
         gameArea.style.display = 'block';
         listView.style.display = 'none';
-        btn.innerHTML          = '📋 LISTA';
+        btn.querySelector('span').textContent = 'Lista';
     }
 }
 
@@ -1817,7 +1826,7 @@ function updateListTable() {
     if (filtered.length === 0) {
         body.innerHTML = `
             <div style="text-align: center; padding: 60px; color: var(--text-dim);">
-                <div style="font-size: 3rem; margin-bottom: 15px;">🔍</div>
+                <div style="font-size: 3rem; margin-bottom: 15px;"></div>
                 <div style="font-size: 1.2rem; font-weight: 700;">No se encontraron cursos</div>
                 <div style="margin-top: 8px; font-size: 0.9rem;">Intenta con otros filtros</div>
             </div>`;
@@ -1839,7 +1848,7 @@ function updateListTable() {
         const cursos    = groups[key];
         const isNone    = key === 'none';
         const isVerano  = !isNone && parseFloat(key) % 1 !== 0;
-        const semLabel  = isNone ? '📋 Sin Semestre Asignado' : (isVerano ? `☀️ Verano ${Math.floor(parseFloat(key))}` : `📖 Semestre ${key}`);
+        const semLabel  = isNone ? 'Sin Semestre Asignado' : (isVerano ? `Verano ${Math.floor(parseFloat(key))}` : `Semestre ${key}`);
 
         const totalCreds  = cursos.reduce((s, c) => s + c.cred, 0);
         const aprobados   = cursos.filter(c => c.status === 'aprobado').length;
@@ -1857,7 +1866,7 @@ function updateListTable() {
                 </div>
                 <div class="list-sem-meta">
                     ${aprobados > 0 ? `<span class="list-sem-pill good">✅ ${aprobados} aprobado${aprobados !== 1 ? 's' : ''}</span>` : ''}
-                    ${cursando > 0 ? `<span class="list-sem-pill cursando">⚡ ${cursando} cursando</span>` : ''}
+                    ${cursando > 0 ? `<span class="list-sem-pill cursando">${cursando} cursando</span>` : ''}
                     ${promedio !== null ? `<span class="list-sem-avg" style="color:${getGradeColor(promedio)};">Prom: ${promedio.toFixed(2)}</span>` : ''}
                 </div>
             </div>
@@ -1879,9 +1888,9 @@ function updateListTable() {
             }
             let timingBadge = '';
             if (!isNone) {
-                if (isVerano) timingBadge = `<span class="list-timing" title="Verano">☀️</span>`;
-                else if (parseFloat(key) > c.block) timingBadge = `<span class="list-timing" title="Atrasado">🔻</span>`;
-                else if (parseFloat(key) < c.block) timingBadge = `<span class="list-timing" title="Adelantado">🔺</span>`;
+                if (isVerano) timingBadge = `<span class="list-timing" title="Verano"></span>`;
+                else if (parseFloat(key) > c.block) timingBadge = `<span class="list-timing" title="Atrasado"></span>`;
+                else if (parseFloat(key) < c.block) timingBadge = `<span class="list-timing" title="Adelantado"></span>`;
             }
             html += `
             <tr onclick="openModal(coursesDB.find(x => x.id === '${c.id}'))" style="cursor: pointer;">
@@ -2034,22 +2043,22 @@ function openGraduationPlanner() {
     modal.innerHTML = `
         <div class="modal-content" style="width:680px; height:90vh; display:flex; flex-direction:column; overflow:hidden;">
             <div class="modal-header">
-                <div class="modal-title-code" style="color:#10b981;">🚀 PLANIFICADOR ACELERADO</div>
+                <div class="modal-title-code" style="color:#5ff1c0;">PLANIFICADOR ACELERADO</div>
                 <div class="modal-title-name" style="font-size:1.3rem;">Ruta más rápida (ruta crítica + holgura)</div>
             </div>
             <div class="modal-body" style="overflow-y:auto; flex:1; gap:14px; min-height:0;">
                 <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:8px; padding:14px; font-size:0.85rem; color:var(--text-dim); line-height:1.5;">
                     Los cursos que son cuello de botella (no se pueden atrasar sin retrasar tu graduación) entran obligados apenas se puede. El resto rellena cada semestre priorizando lo que menos margen tiene, y de segundo criterio lo que más cosas desbloquea.
                 </div>
-                <div style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.25); border-radius:8px; padding:12px 14px; font-size:0.82rem; color:#93c5fd;">
-                    📌 Las electivas y actividades culturales/deportivas quedan fijas en su semestre actual (cuentan créditos, pero no se mueven).
+                <div style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.25); border-radius:8px; padding:12px 14px; font-size:0.82rem; color:#5da4f2;">
+                    Las electivas y actividades culturales/deportivas quedan fijas en su semestre actual (cuentan créditos, pero no se mueven).
                     ${electivasPend.length ? `<div style="margin-top:6px; color:var(--text-dim);">${electivasPend.map(c => `${c.id} (S${c.userSem})`).join(', ')}</div>` : ''}
                 </div>
                 <div id="planConservarSection"></div>
                 ${tfgDisponible ? `
-                <label style="display:flex; align-items:center; gap:10px; cursor:pointer; background:#09090b; border:1px solid #333; border-radius:8px; padding:12px 14px;">
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer; background:#141a23; border:1px solid #2c3848; border-radius:8px; padding:12px 14px;">
                     <input type="checkbox" id="planSoloTFGFinal">
-                    <span style="color:#fff; font-size:0.88rem;">🎓 Forzar que el <strong>último semestre</strong> sea solo el Trabajo Final de Graduación</span>
+                    <span style="color:#e5e7eb; font-size:0.88rem;">Forzar que el <strong>último semestre</strong> sea solo el Trabajo Final de Graduación</span>
                 </label>` : ''}
                 <div style="display:flex; gap:14px; flex-wrap:wrap;">
                     <div class="input-group" style="flex:1; min-width:160px;">
@@ -2061,8 +2070,8 @@ function openGraduationPlanner() {
                         <input type="number" id="planMaxCred" class="rpg-input" style="padding:10px; font-size:1rem;" value="${maxGuardado}" placeholder="Sin tope" min="1">
                     </div>
                 </div>
-                <div style="font-size:0.78rem; color:#555;">☀️ Verano: tope fijo de <strong style="color:#fff;">8 créditos</strong>, siempre se intenta llenar si acelera la carrera.</div>
-                <button class="btn-modal btn-confirm" style="width:100%;" onclick="generarPlanAceleradoUI()">⚡ Generar plan</button>
+                <div style="font-size:0.78rem; color:#555;">Verano: tope fijo de <strong style="color:#e5e7eb;">8 créditos</strong>, siempre se intenta llenar si acelera la carrera.</div>
+                <button class="btn-modal btn-confirm" style="width:100%;" onclick="generarPlanAceleradoUI()">Generar plan</button>
                 <div id="planAceleradoResultadoWrap"></div>
             </div>
             <div class="modal-footer">
@@ -2082,10 +2091,10 @@ function renderConservarSection() {
 
     const filas = candidatos.map(c => {
         const label = Number.isInteger(parseFloat(c.userSem)) ? `S${c.userSem}` : `Verano ${Math.floor(c.userSem)}`;
-        return `<label style="display:flex; align-items:center; gap:8px; padding:6px 10px; background:#09090b; border:1px solid #27272a; border-radius:6px; font-size:0.85rem;">
+        return `<label style="display:flex; align-items:center; gap:8px; padding:6px 10px; background:#141a23; border:1px solid #2c3848; border-radius:6px; font-size:0.85rem;">
             <input type="checkbox" class="plan-conservar-check" value="${c.id}">
             <span style="color:var(--accent); font-weight:700;">${c.id}</span>
-            <span style="color:#fff; flex:1;">${c.name}</span>
+            <span style="color:#e5e7eb; flex:1;">${c.name}</span>
             <span style="color:var(--text-dim);">${label}</span>
         </label>`;
     }).join('');
@@ -2094,8 +2103,8 @@ function renderConservarSection() {
         <div class="input-group">
             <label class="input-label" style="font-size:0.8rem;">Cursos pendientes que ya planeaste — por defecto se replanifican. Marcá los que querés conservar tal cual (ej. un verano ya armado a mano).</label>
             <div style="display:flex; gap:8px; margin-bottom:8px;">
-                <button type="button" class="hor-btn-ghost" onclick="marcarTodosConservar(true)">☑️ Conservar todos</button>
-                <button type="button" class="hor-btn-ghost" onclick="marcarTodosConservar(false)">☐ Replanificar todos</button>
+                <button type="button" class="hor-btn-ghost" onclick="marcarTodosConservar(true)">Conservar todos</button>
+                <button type="button" class="hor-btn-ghost" onclick="marcarTodosConservar(false)">Replanificar todos</button>
             </div>
             <div style="display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto;">${filas}</div>
         </div>`;
@@ -2133,7 +2142,7 @@ function renderPlanAceleradoResultado() {
 
     if (plan.length === 0) {
         wrap.innerHTML = `
-            <div style="background:#09090b; border:1px solid #333; border-radius:8px; padding:24px; text-align:center; color:var(--text-dim); margin-top:14px;">
+            <div style="background:#141a23; border:1px solid #2c3848; border-radius:8px; padding:24px; text-align:center; color:var(--text-dim); margin-top:14px;">
                 ✅ No hay cursos pendientes por planificar — ¡ya tenés todo asignado o aprobado!
             </div>`;
         return;
@@ -2144,29 +2153,29 @@ function renderPlanAceleradoResultado() {
     const anios       = (semFinalEnt / 2).toFixed(1);
 
     let html = `
-        <div style="background:#09090b; border:1px solid #333; border-left:4px solid #10b981; border-radius:8px; padding:18px; text-align:center; margin-top:14px;">
+        <div style="background:#141a23; border:1px solid #2c3848; border-left:4px solid #10b981; border-radius:8px; padding:18px; text-align:center; margin-top:14px;">
             <div style="color:var(--text-dim); font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Con este plan terminarías en</div>
-            <div style="font-size:2.4rem; font-weight:700; color:#10b981; line-height:1;">${semFinalEnt} <span style="font-size:1.1rem; color:var(--text-dim);">semestres</span></div>
+            <div style="font-size:2.4rem; font-weight:700; color:#5ff1c0; line-height:1;">${semFinalEnt} <span style="font-size:1.1rem; color:var(--text-dim);">semestres</span></div>
             <div style="color:var(--text-dim); font-size:0.85rem; margin-top:4px;">~${anios} años · ${plan.length} período${plan.length !== 1 ? 's' : ''}</div>
         </div>`;
 
     plan.forEach(bloque => {
-        const label = bloque.esVerano ? `☀️ Verano ${Math.floor(bloque.semestre)}` : `📖 Semestre ${bloque.semestre}`;
+        const label = bloque.esVerano ? `Verano ${Math.floor(bloque.semestre)}` : `Semestre ${bloque.semestre}`;
         const tag = bloque.anclado
-            ? `<span style="background:#3b82f6; color:#fff; font-size:0.65rem; padding:1px 8px; border-radius:8px; font-weight:700; margin-left:8px;">📌 FIJO</span>`
+            ? `<span style="background:#3b82f6; color:#fff; font-size:0.65rem; padding:1px 8px; border-radius:8px; font-weight:700; margin-left:8px;">FIJO</span>`
             : '';
         html += `
-            <div style="background:#09090b; border:1px solid #333; border-radius:8px; margin-top:10px; overflow:hidden;">
+            <div style="background:#141a23; border:1px solid #2c3848; border-radius:8px; margin-top:10px; overflow:hidden;">
                 <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 16px;
-                            background:${bloque.esVerano ? 'rgba(255,107,53,0.08)' : 'rgba(130,87,230,0.06)'};
+                            background:${bloque.esVerano ? 'rgba(255,107,53,0.08)' : 'rgba(126,166,217,0.06)'};
                             border-left:3px solid ${bloque.esVerano ? '#ff6b35' : 'var(--accent)'};">
-                    <span style="font-weight:700; color:#fff;">${label}${tag}</span>
+                    <span style="font-weight:700; color:#e5e7eb;">${label}${tag}</span>
                     <span style="font-size:0.8rem; color:${bloque.bajoMinimo ? '#f59e0b' : 'var(--text-dim)'};">
                         ${bloque.creditos} créditos ${bloque.bajoMinimo ? '⚠️ por debajo del mínimo (sin más cursos disponibles a tiempo)' : ''}
                     </span>
                 </div>
                 ${bloque.cursos.map(c => `
-                    <div style="display:flex; justify-content:space-between; padding:7px 16px; border-top:1px solid #1a1a1a; font-size:0.85rem;">
+                    <div style="display:flex; justify-content:space-between; padding:7px 16px; border-top:1px solid #2c3848; font-size:0.85rem;">
                         <span><span style="color:var(--accent); font-weight:700; margin-right:6px;">${c.id}</span>${c.name}</span>
                         <span style="color:var(--text-dim);">${c.cred} cr</span>
                     </div>`).join('')}
@@ -2175,7 +2184,7 @@ function renderPlanAceleradoResultado() {
 
     if (advertencias.length > 0) {
         html += `
-            <div style="background:rgba(239,68,68,0.08); border:1px solid #ef4444; border-radius:8px; padding:14px; margin-top:14px; color:#f87171; font-size:0.85rem; line-height:1.5;">
+            <div style="background:rgba(239,68,68,0.08); border:1px solid #ef4444; border-radius:8px; padding:14px; margin-top:14px; color:#f25d5d; font-size:0.85rem; line-height:1.5;">
                 ${advertencias.map(a => `⚠️ ${a}`).join('<br><br>')}
             </div>`;
     }
@@ -2770,7 +2779,7 @@ async function notifyOpen() {
 
     const major        = localStorage.getItem('TecPlanner_ActiveMajor') || 'sin_carrera';
     const now           = new Date().toLocaleString('es-CR', { timeZone: 'America/Costa_Rica' });
-    const tipoUsuario   = esNuevo ? '🆕 **Usuario nuevo**' : '🔄 Usuario recurrente';
+    const tipoUsuario   = esNuevo ? '🆕 **Usuario nuevo**' : 'Usuario recurrente';
     const carreraLabel  = `${careers_information[major]?.icon || ''} ${careers_information[major]?.name || major}`;
 
     // --- Umami: evento agregado para el dashboard ---
@@ -2788,12 +2797,12 @@ async function notifyOpen() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             embeds: [{
-                title: '👀 TecPlanner fue abierto',
+                title: 'TecPlanner fue abierto',
                 color: esNuevo ? 0x10b981 : 0x8257e6,
                 fields: [
                     {
-                        name:   '📋 Detalle',
-                        value:  [`🕐 ${now}`, `🎓 Carrera: ${carreraLabel}`, tipoUsuario].join('\n'),
+                        name:   'Detalle',
+                        value:  [`${now}`, `Carrera: ${carreraLabel}`, tipoUsuario].join('\n'),
                         inline: false
                     }
                 ]
@@ -2880,8 +2889,8 @@ function renderAperturaInfo(courseId) {
 
     cont.style.display = 'flex';
     cont.innerHTML = `
-        ${info.semestreMsg ? `<div class="apertura-line">📅 ${info.semestreMsg}</div>` : ''}
-        ${info.verano ? `<div class="apertura-line apertura-verano">☀️ Este curso se impartió en <strong>verano</strong>.</div>` : ''}
+        ${info.semestreMsg ? `<div class="apertura-line">${info.semestreMsg}</div>` : ''}
+        ${info.verano ? `<div class="apertura-line apertura-verano">Este curso se impartió en <strong>verano</strong>.</div>` : ''}
     `;
 }
 
@@ -2918,16 +2927,16 @@ function tourAbrirModalDemo() {
 const TOUR_STEPS = [
     {
         target: null,
-        title: '👋 ¡Bienvenido a TecPlanner!',
+        title: '¡Bienvenido a TecPlanner!',
         text: 'Te voy a mostrar cada botón y, después, qué hace al usarlo. Usá las flechas <strong>← →</strong> del teclado para avanzar, y salí cuando quieras con "Saltar" o Esc.<br><br>¿Preferís el manual en texto? <a href="#" onclick="event.preventDefault(); endTour(); openTutorial();" style="color:var(--filter-selected); font-weight:700;">Verlo acá</a>',
         placement: 'center'
     },
 
     // --- BUSCAR ---
-    { target: () => document.getElementById('searchBox'), title: '🔍 Buscar cursos', text: 'Este es el buscador. Escribí un código o nombre y filtra en vivo.', placement: 'bottom' },
+    { target: () => document.getElementById('searchBox'), title: 'Buscar cursos', text: 'Este es el buscador. Escribí un código o nombre y filtra en vivo.', placement: 'bottom' },
     {
         target: () => document.getElementById('searchBox'),
-        title: '🔍 Así funciona',
+        title: 'Así funciona',
         text: 'Escribí <strong>"física"</strong> y mirá cómo se resaltan los cursos que coinciden.',
         placement: 'bottom',
         onEnter: () => { const b = document.getElementById('searchBox'); if (b) { b.value = 'física'; searchCourse('física'); b.focus(); } },
@@ -2937,43 +2946,43 @@ const TOUR_STEPS = [
     // --- ABRIR CURSO ---
     {
         target: () => tourFirstNode(),
-        title: '📚 Tu malla curricular',
+        title: 'Tu malla curricular',
         text: 'Cada tarjeta es un curso. Hacé clic en cualquiera para ver esto:',
         placement: 'right',
         onEnter: () => tourFirstNode()?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' })
     },
     {
         target: () => tourFirstNode(),
-        title: '🎨 Leé los colores',
-        text: 'El borde de la tarjeta indica el estado: <strong style="color:#888">gris</strong> pendiente, <strong style="color:#22d3ee">cian</strong> cursando, <strong style="color:#4ade80">verde</strong> aprobado.<br>' +
-              'Un punto <strong style="color:#f59e0b">naranja</strong> = lo llevás adelantado, <strong style="color:#ef4444">rojo</strong> = atrasado. ⚠️ = faltan requisitos. 🔑 = curso clave (desbloquea 3 o más).',
+        title: 'Leé los colores',
+        text: 'El borde de la tarjeta indica el estado: <strong style="color:#a8b0bd">gris</strong> pendiente, <strong style="color:#22d3ee">cian</strong> cursando, <strong style="color:#6ce497">verde</strong> aprobado.<br>' +
+              'Un punto <strong style="color:#f59e0b">naranja</strong> = lo llevás adelantado, <strong style="color:#f15e5e">rojo</strong> = atrasado. ⚠️ = faltan requisitos. 🔑 = curso clave (desbloquea 3 o más).',
         placement: 'right',
         onEnter: () => tourFirstNode()?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' })
     },
     {
         target: () => tourModalAbierto() ? document.querySelector('#courseModal .modal-content') : null,
-        title: '📚 Así se ve',
+        title: 'Así se ve',
         text: 'Cada curso tiene su ventana. <em>No hace falta que guardes nada, es solo demostración.</em>',
         placement: 'right',
         onEnter: () => tourAbrirModalDemo()
     },
     {
         target: () => tourModalAbierto() ? document.getElementById('statusContainer') : null,
-        title: '🏷️ Estado del curso',
+        title: 'Estado del curso',
         text: 'Pendiente, Cursando, Aprobado o Reprobado. Si marcás <strong>Reprobado</strong>, te ofrece crear un <strong>nuevo intento</strong> como tarjeta aparte, sin perder el historial.',
         placement: 'right',
         onEnter: () => tourAbrirModalDemo()
     },
     {
         target: () => tourModalAbierto() ? document.getElementById('inpUserSem') : null,
-        title: '📅 Semestre y nota',
+        title: 'Semestre y nota',
         text: 'El semestre en que lo planeás o lo llevaste. Usá <strong>.5 para veranos</strong>: <strong>1.5</strong> es el verano entre S1 y S2. La nota mínima para aprobar es <strong>70</strong>.',
         placement: 'right',
         onEnter: () => tourAbrirModalDemo()
     },
     {
         target: () => { const el = document.getElementById('modalAperturaInfo'); return tourModalAbierto() && el && el.textContent.trim() ? el : null; },
-        title: '🗓️ ¿Cuándo se abre?',
+        title: '¿Cuándo se abre?',
         text: 'Cuando hay historial, te dice en qué semestre suele abrirse el curso y si alguna vez se dio en <strong>verano</strong>. Sirve para no planificar algo que casi nunca se abre.',
         placement: 'right',
         onEnter: () => tourAbrirModalDemo(),
@@ -2981,10 +2990,10 @@ const TOUR_STEPS = [
     },
 
     // --- RELACIONES (hover) ---
-    { target: () => tourFirstNode(), title: '🖱️ Relaciones entre cursos', text: 'Pasá el mouse (sin clic) sobre un curso para ver sus conexiones.', placement: 'right' },
+    { target: () => tourFirstNode(), title: 'Relaciones entre cursos', text: 'Pasá el mouse (sin clic) sobre un curso para ver sus conexiones.', placement: 'right' },
     {
         target: () => document.querySelector('.node.highlight-main') || tourFirstNode(),
-        title: '🖱️ Así se ve',
+        title: 'Así se ve',
         text: '<strong style="color:#ff0066">Rojo</strong> = requisitos, <strong style="color:#ffdd00">amarillo</strong> = correquisitos, <strong style="color:#00ff88">verde</strong> = lo que desbloquea.',
         placement: 'right',
         onEnter: () => { const n = tourFirstNode(); if (n) { tourHoverCourseId = n.id; handleHover(n.id, true); } },
@@ -2992,10 +3001,10 @@ const TOUR_STEPS = [
     },
 
     // --- FILTRO SEMESTRE ---
-    { target: () => document.getElementById('userSemestersBtn'), title: '📅 Filtrar por semestre', text: 'Estos botones aparecen según los semestres que planifiques. Fijate en el primero:', placement: 'bottom' },
+    { target: () => document.getElementById('userSemestersBtn'), title: 'Filtrar por semestre', text: 'Estos botones aparecen según los semestres que planifiques. Fijate en el primero:', placement: 'bottom' },
     {
         target: () => { const p = tourFirstPeriod(); return p !== null ? document.getElementById(`btnS${p.toString().replace('.', '_')}`) : null; },
-        title: '📅 Así filtra',
+        title: 'Así filtra',
         text: 'Se resalta ese semestre, y en verde punteado lo que ya podrías llevar.',
         placement: 'bottom',
         onEnter: () => { const p = tourFirstPeriod(); if (p !== null) filterByUserSemester(p); },
@@ -3003,44 +3012,35 @@ const TOUR_STEPS = [
     },
 
     // --- EDICIÓN RÁPIDA ---
-    { target: () => document.querySelector('.quick-actions'), title: '⚡ Edición rápida', text: 'Estos botones activan un modo de marcado rápido: <strong style="color:#a855f7">CURSANDO</strong> y <strong style="color:#a3e635">APROBADO</strong>. Ideal para cargar tu historial de golpe.', placement: 'bottom' },
+    { target: () => document.querySelector('.quick-actions'), title: 'Edición rápida', text: 'Estos botones activan un modo de marcado rápido: <strong style="color:#aa5df2">CURSANDO</strong> y <strong style="color:#b8ec64">APROBADO</strong>. Ideal para cargar tu historial de golpe.', placement: 'bottom' },
     {
         target: () => document.querySelector('.quick-actions'),
-        title: '⚡ Así funciona',
-        text: 'Con <strong style="color:#a855f7">CURSANDO</strong> activado, un clic en cualquier curso lo marca (o desmarca) sin abrir el modal.',
+        title: 'Así funciona',
+        text: 'Con <strong style="color:#aa5df2">CURSANDO</strong> activado, un clic en cualquier curso lo marca (o desmarca) sin abrir el modal.',
         placement: 'bottom',
         onEnter: () => { if (editMode !== 'cursando') toggleEditMode('cursando'); },
         onExit:  () => { if (editMode === 'cursando') toggleEditMode('cursando'); }
     },
 
     // --- NOTAS MASIVAS ---
-    { target: () => document.getElementById('btnNotas'), title: '📝 Carga masiva de notas', text: 'Este botón abre la carga de notas para todos tus cursos "Cursando" a la vez.', placement: 'bottom' },
+    { target: () => document.getElementById('btnNotas'), title: 'Carga masiva de notas', text: 'Este botón abre la carga de notas para todos tus cursos "Cursando" a la vez.', placement: 'bottom' },
     {
         target: () => document.getElementById('bulkGradesModal').style.display === 'flex' ? document.querySelector('#bulkGradesModal .modal-content') : null,
-        title: '📝 Así se ve',
+        title: 'Así se ve',
         text: 'Ingresás todas las notas de una sola vez, sin abrir cada curso.',
         placement: 'bottom',
         onEnter: () => openBulkGrades(),
         onExit:  () => closeBulkGrades()
     },
 
-    // --- CURSANDO → HORARIO ---
-    {
-        target: () => document.getElementById('btnEnviarHorario'), title: '📤 Cursando → Horario',
-        text: 'Marcá tus cursos como <strong>Cursando</strong> y este botón te lleva a <strong>Generar Horario</strong> con todos esos cursos ya buscados, con sus grupos disponibles. No lo vamos a ejecutar ahora.',
-        placement: 'bottom',
-        onEnter: () => document.getElementById('btnEnviarHorario')?.classList.add('tour-pulse'),
-        onExit:  () => document.getElementById('btnEnviarHorario')?.classList.remove('tour-pulse')
-    },
-
     // --- CRÉDITOS (sin acción, solo lectura) ---
-    { target: () => document.getElementById('statsPanel'), title: '📊 Tus créditos', text: 'Comparás tus créditos contra el total oficial (de la carrera, o del semestre filtrado).', placement: 'bottom' },
+    { target: () => document.getElementById('statsPanel'), title: 'Tus créditos', text: 'Comparás tus créditos contra el total oficial (de la carrera, o del semestre filtrado).', placement: 'bottom' },
 
     // --- SIMULADOR ---
-    { target: () => document.getElementById('btnSimular'), title: '🚀 Planificador acelerado', text: 'Este botón arma la ruta más rápida posible hacia tu graduación, respetando lo que ya cursaste.', placement: 'bottom' },
+    { target: () => document.getElementById('btnSimular'), title: 'Planificador acelerado', text: 'Este botón arma la ruta más rápida posible hacia tu graduación, respetando lo que ya cursaste.', placement: 'bottom' },
 {
     target: () => tourDynamicModal ? tourDynamicModal.querySelector('.modal-content') : null,
-    title: '🚀 Así se ve',
+    title: 'Así se ve',
     text: 'Elegís mínimo y máximo de créditos, generás el plan y lo revisás. <strong>Solo se aplica</strong> a tu malla si lo confirmás con el botón verde.',
     placement: 'right',
     onEnter: () => { openGraduationPlanner(); tourDynamicModal = document.body.lastElementChild; },
@@ -3048,10 +3048,10 @@ const TOUR_STEPS = [
 },
 
     // --- VISTA LISTA ---
-    { target: () => document.getElementById('btnViewMode'), title: '📋 Vista de lista', text: 'Este botón cambia el árbol visual por una tabla filtrable.', placement: 'bottom' },
+    { target: () => document.getElementById('btnViewMode'), title: 'Vista de lista', text: 'Este botón cambia el árbol visual por una tabla filtrable.', placement: 'bottom' },
     {
         target: () => document.getElementById('listView'),
-        title: '📋 Así se ve',
+        title: 'Así se ve',
         text: 'Podés filtrar por semestre, estado, o buscar directamente en la tabla.',
         placement: 'top',
         onEnter: () => { if (viewMode === 'tree') toggleViewMode(); },
@@ -3068,7 +3068,7 @@ const TOUR_STEPS = [
         onExit:  () => document.getElementById('btnExcel')?.classList.remove('tour-pulse')
     },
     {
-        target: () => document.getElementById('btnGuardar'), title: '💾 Guardar y cargar',
+        target: () => document.getElementById('btnGuardar'), title: 'Guardar y cargar',
         text: 'Tu progreso se guarda solo en este navegador. Exportá un respaldo .json por si cambiás de navegador o computadora, y cargalo de vuelta con "Cargar" al lado.',
         placement: 'bottom',
         onEnter: () => document.getElementById('btnGuardar')?.classList.add('tour-pulse'),
@@ -3076,10 +3076,10 @@ const TOUR_STEPS = [
     },
 
     // --- PERFIL ACADÉMICO ---
-    { target: () => document.getElementById('btnProfileToggle'), title: '👤 Perfil académico', text: 'Este botón abre tu panel de perfil académico.', placement: 'bottom' },
+    { target: () => document.getElementById('btnProfileToggle'), title: 'Perfil académico', text: 'Este botón abre tu panel de perfil académico.', placement: 'bottom' },
     {
         target: () => document.getElementById('characterSheet'),
-        title: '👤 Así se ve',
+        title: 'Así se ve',
         text: 'Tu promedio ponderado, progreso total e historial de cursos.',
         placement: 'left',
         onEnter: () => tourOpenProfileSheet()
@@ -3097,10 +3097,10 @@ const TOUR_STEPS = [
     },
 
     // --- QUEST LOG ---
-    { target: () => document.querySelector('.quest-log-tabs'), title: '📜 Quest Log', text: 'Estas pestañas alternan entre tu plan y el plan oficial del TEC.', placement: 'left' },
+    { target: () => document.querySelector('.quest-log-tabs'), title: 'Quest Log', text: 'Estas pestañas alternan entre tu plan y el plan oficial del TEC.', placement: 'left' },
     {
         target: () => document.getElementById('questLogContainer'),
-        title: '📜 Así se ve',
+        title: 'Así se ve',
         text: 'Tu historial de cursos, agrupado por semestre.',
         placement: 'left',
         onExit: () => tourCloseProfileSheet()
@@ -3117,9 +3117,8 @@ const TOUR_STEPS = [
 
     {
         target: null,
-        title: '🎉 ¡Listo!',
-        text: 'Ya conocés cada botón y lo que hace. Repetí el recorrido cuando quieras desde <strong>MANUAL</strong>.<br><br>' +
-              '¿Seguimos con <a href="#" onclick="event.preventDefault(); endTour(); switchAppMode(\'horarios\'); setTimeout(() => startTourHorarios(), 700);" style="color:var(--filter-selected); font-weight:700;">el tour de Generar Horario →</a>',
+        title: '¡Listo!',
+        text: 'Ya conocés cada botón y lo que hace. Repetí el recorrido cuando quieras desde <strong>Tutorial</strong>.',
         placement: 'center'
     }
 ];
@@ -3311,65 +3310,25 @@ document.addEventListener('click', (e) => {
     sheet.classList.remove('open');
 });
 
-// ===== Easter Egg: Biotecnología UNA =====
-let titleTapCount = 0;
-let titleTapTimer = null;
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const title = document.getElementById("secretTitle");
-    if (!title) return;
-
-    title.addEventListener("click", () => {
-
-        titleTapCount++;
-
-        clearTimeout(titleTapTimer);
-
-        titleTapTimer = setTimeout(() => {
-            titleTapCount = 0;
-        }, 1500);
-
-        if (titleTapCount === 3) {
-
-            titleTapCount = 0;
-
-            const card = document.querySelector(
-                '.major-card[data-career="biotec_una"]'
-            );
-
-            if (card) {
-                card.style.display = "block";
-                card.click();
-            }
-
-        }
-
-    });
-
-});
-
-
-
 // =============================================================================
 // 20. HOME / INDEX + MODO ACTIVO PERSISTENTE
 // =============================================================================
 
 // Editar esta lista para publicar novedades. `id` debe ser único y estable.
 const NEWS_ITEMS = [
-    { id: 'horarios-launch', date: '2026-07-22', title: '📅 Nuevo: Cursos con más Datos',
-      text: 'Ahora se puede visualizar en qué semestre se imparte x curso en su tarjeta respectiva en Planes de Estudio.' },
-    { id: 'horarios-launch', date: '2026-07-11', title: '📅 Nuevo: Generador de Horarios',
-      text: 'Ahora podés armar tu horario semanal con datos reales del TEC y detección de choques en vivo.' },
+    { id: 'rediseno-2027', date: '2026-12-31', title: 'Nuevo diseño',
+      text: 'Los planes de estudio ahora se organizan por universidad: TEC, UCR y UNA.' },
+    { id: 'aperturas', date: '2026-07-22', title: 'Cursos con más datos',
+      text: 'Cada tarjeta muestra en qué semestre se suele impartir el curso.' },
 ];
 
 function getRecommendations() {
     const recos = [];
     if (!localStorage.getItem('TecPlanner_ActiveMajor')) {
-        recos.push({ title: '🎓 Elegí tu carrera', text: 'Seleccioná tu plan de estudios para empezar a planificar.', action: () => switchAppMode('arbol') });
+        recos.push({ title: 'Elegí tu carrera', text: 'Seleccioná tu plan de estudios para empezar a planificar.', action: () => switchAppMode('arbol') });
     }
     if (!localStorage.getItem('TecPlanner_TutorialSeen')) {
-        recos.push({ title: '📖 Hacé el tour guiado', text: 'Conocé todas las funciones de TecPlanner en 2 minutos.', action: () => { switchAppMode('arbol'); setTimeout(startTour, 300); } });
+        recos.push({ title: 'Hacé el tour guiado', text: 'Conocé todas las funciones de TecPlanner en 2 minutos.', action: () => { switchAppMode('arbol'); setTimeout(startTour, 300); } });
     }
     return recos;
 }
@@ -3432,31 +3391,27 @@ function renderIndexView() {
             </div>`;
     }
 
-    // Barra de accesos rápidos: eliminada — solo quedan las 2 tarjetas grandes de abajo
-    const quickbar = document.getElementById('homeQuickbar');
-    if (quickbar) { quickbar.style.display = 'none'; quickbar.innerHTML = ''; }
-
-    // Feature cards (solo lo esencial, bien notorio)
+    // Accesos por universidad
     const features = document.getElementById('homeFeatures');
     if (features) {
-        features.innerHTML = `
-            <div class="home-feature-card home-feature-arbol home-feature-big" onclick="switchAppMode('arbol')">
-                <div class="hfc-icon">🌳</div>
-                <div class="hfc-title">Planes de Estudio</div>
-                <div class="hfc-desc">Mapeá tu carrera completa: progreso, notas, requisitos y promedio.</div>
-                <div class="hfc-cta">Entrar al árbol →</div>
-            </div>
-            <div class="home-feature-card home-feature-horario home-feature-big" onclick="switchAppMode('horarios')">
-                <div class="hfc-icon">📅</div>
-                <div class="hfc-title">Generar Horario</div>
-                <div class="hfc-desc">Armá tu horario semanal con datos reales del TEC y detección de choques.</div>
-                <div class="hfc-cta">Armar horario →</div>
+        features.innerHTML = [
+            ['tec', 'Tecnológico de Costa Rica', '🌳'],
+            ['ucr', 'Universidad de Costa Rica', '📚'],
+            ['una', 'Universidad Nacional', '🎓'],
+        ].map(([u, nombre, icono]) => {
+            const n = document.querySelectorAll(`#panel-${u} .major-card`).length;
+            return `<div class="home-feature-card home-feature-big" onclick="abrirCatalogo('${u}')">
+                <div class="hfc-icon">${icono}</div>
+                <div class="hfc-title">${u.toUpperCase()}</div>
+                <div class="hfc-desc">${nombre}</div>
+                <div class="hfc-cta">${n} ${n === 1 ? 'carrera' : 'carreras'} →</div>
             </div>`;
+        }).join('');
     }
 
     // Novedades
     const newsList = document.getElementById('indexNewsList');
-    newsList.innerHTML = NEWS_ITEMS.slice().reverse().map(n => `
+    newsList.innerHTML = NEWS_ITEMS.map(n => `
         <div class="home-news-item">
             <div class="hni-title">${n.title}</div>
             <div class="hni-text">${n.text}</div>
@@ -3470,16 +3425,14 @@ function renderIndexView() {
     const recosList = document.getElementById('indexRecosList');
     recosList.innerHTML = recos.map((r, i) => `
         <div class="home-reco-item" onclick="getRecommendations()[${i}].action()">
-            <span class="hri-icon">${r.title.split(' ')[0]}</span>
             <div>
-                <div class="hri-title">${r.title.replace(/^\S+\s/, '')}</div>
+                <div class="hri-title">${r.title}</div>
                 <div class="hri-text">${r.text}</div>
             </div>
         </div>`).join('') || `<div class="home-empty">Estás al día.</div>`;
 
-    const latest = NEWS_ITEMS.length ? NEWS_ITEMS[NEWS_ITEMS.length - 1].id : null;
+    const latest = NEWS_ITEMS.length ? NEWS_ITEMS[0].id : null;
     if (latest) localStorage.setItem('TecPlanner_LastSeenNews', latest);
-    updateNotifDot();
 }
 
 // 20c. CALENDARIO DE FECHAS DEL TEC
@@ -3488,7 +3441,7 @@ function renderIndexView() {
 // con los hitos relevantes marcados y, al lado, la agenda de lo que viene o
 // lo que cae en el día que se toque.
 const CAL_CATEGORIAS = {
-    guia:        { color: '#8257e6', label: 'Guía y citas' },
+    guia:        { color: '#1e3a5f', label: 'Guía y citas' },
     matricula:   { color: '#10b981', label: 'Matrícula' },
     apelaciones: { color: '#f59e0b', label: 'Apelaciones' },
     lectivo:     { color: '#06b6d4', label: 'Lecciones' },
@@ -3808,81 +3761,30 @@ async function cargarProximasFechas() {
     }
 }
 
-function updateNotifDot() {
-    const dot = document.getElementById('modeNotifDot');
-    if (!dot) return;
-    const lastSeen = localStorage.getItem('TecPlanner_LastSeenNews');
-    const latest = NEWS_ITEMS.length ? NEWS_ITEMS[NEWS_ITEMS.length - 1].id : null;
-    dot.style.display = (latest && latest !== lastSeen) ? 'block' : 'none';
+// Abre el catálogo de carreras en la universidad pedida
+function abrirCatalogo(uni) {
+    mostrarUniversidad(uni || (currentMajor ? universidadDe(currentMajor).toLowerCase() : 'tec'));
+    switchAppMode('catalogo');
 }
-
-function toggleModeMenu() {
-    document.getElementById('modeSwitcher').classList.toggle('open');
-}
-document.addEventListener('click', (e) => {
-    const sw = document.getElementById('modeSwitcher');
-    if (sw && !sw.contains(e.target)) sw.classList.remove('open');
-});
-
-// El hover CSS puro se rompe al cruzar el hueco entre la bola y los ítems
-// del abanico (esa zona no tiene ningún elemento debajo). Por eso se maneja
-// la apertura con JS y un pequeño margen de tiempo al salir.
-let modeMenuCloseTimer = null;
-document.addEventListener('DOMContentLoaded', () => {
-    const sw = document.getElementById('modeSwitcher');
-    if (!sw) return;
-    sw.addEventListener('mouseenter', () => {
-        clearTimeout(modeMenuCloseTimer);
-        sw.classList.add('open');
-    });
-    sw.addEventListener('mouseleave', () => {
-        clearTimeout(modeMenuCloseTimer);
-        modeMenuCloseTimer = setTimeout(() => sw.classList.remove('open'), 350);
-    });
-});
 
 function switchAppMode(mode) {
-    document.getElementById('modeSwitcher')?.classList.remove('open');
-
-    if (mode === 'arbol' && !currentMajor) {
-        document.getElementById('majorSelectionOverlay').style.display = 'flex';
-        mode = 'index';
-    }
+    if (mode === 'arbol' && !currentMajor) mode = 'catalogo';
+    if (!['index', 'arbol', 'catalogo'].includes(mode)) mode = 'index';
 
     localStorage.setItem('TecPlanner_LastMode', mode);
 
-    const sections = {
-        index:    [document.getElementById('indexView')],
-        arbol:    [document.querySelector('.hud-panel'), document.querySelector('.game-area')],
-        horarios: [document.getElementById('horariosView')],
-    };
+    document.getElementById('indexView').style.display   = mode === 'index' ? '' : 'none';
+    document.getElementById('catalogView').style.display = mode === 'catalogo' ? '' : 'none';
+    document.querySelector('.hud-panel').style.display   = mode === 'arbol' ? 'flex' : 'none';
+    document.querySelector('.game-area').style.display   = mode === 'arbol' && viewMode !== 'list' ? 'block' : 'none';
+    document.getElementById('listView').style.display    = mode === 'arbol' && viewMode === 'list' ? 'block' : 'none';
+    if (mode !== 'arbol') document.getElementById('characterSheet').classList.remove('open');
 
-    Object.entries(sections).forEach(([key, els]) => {
-        els.forEach(el => el && (el.style.display = key === mode ? '' : 'none'));
-    });
-    // .hud-panel usa flex, no bloque vacío
-    if (mode === 'arbol') {
-        const hud = document.querySelector('.hud-panel');
-        if (hud) hud.style.display = 'flex';
+    document.getElementById('navIndex').classList.toggle('active', mode === 'index');
+    document.getElementById('navPlanes').classList.toggle('active', mode !== 'index');
 
-        const gameArea = document.querySelector('.game-area');
-        const listView = document.getElementById('listView');
-        if (viewMode === 'list') {
-            gameArea.style.display = 'none';
-            listView.style.display = 'block';
-        } else {
-            gameArea.style.display = 'block';
-            listView.style.display = 'none';
-        }
-
-        setTimeout(drawConnections, 50);
-        setTimeout(drawConnections, 300);
-    }
-
-    if (mode === 'index') {renderIndexView();
-        setTimeout(showModeSwitcherHint, 900);
-    }
-    if (mode === 'horarios' && typeof initHorarios === 'function') initHorarios();
+    if (mode === 'arbol') { setTimeout(drawConnections, 50); setTimeout(drawConnections, 300); }
+    if (mode === 'index') renderIndexView();
 
     actualizarHashParaModo(mode);
 }
@@ -3898,118 +3800,14 @@ function actualizarHashParaModo(mode) {
 window.addEventListener('hashchange', () => {
     if (cambiandoHashInternamente) return;
     const modo = location.hash.replace(/^#\/?/, '');
-    if (['index', 'arbol', 'horarios'].includes(modo)) switchAppMode(modo);
+    switchAppMode(modo);
 });
 
 // Al cargar: restaurar el modo donde el usuario se quedó (default: index)
 document.addEventListener('DOMContentLoaded', () => {
-        updateNotifDot();
         bootSystem();
         const modoDesdeHash = location.hash.replace(/^#\/?/, '');
-        const modoValido = ['index', 'arbol', 'horarios'].includes(modoDesdeHash);
+        const modoValido = ['index', 'arbol', 'catalogo'].includes(modoDesdeHash);
         const lastMode = modoValido ? modoDesdeHash : (localStorage.getItem('TecPlanner_LastMode') || 'index');
         switchAppMode(lastMode);
     });
-
-// =============================================================================
-// 20b. HINT DEL MODE SWITCHER (primera visita a Home)
-// =============================================================================
-
-function showModeSwitcherHint() {
-    if (localStorage.getItem('TecPlanner_ModeHintSeen')) return;
-    if (document.getElementById('modeHintOverlay')) return;
-
-    const target = document.getElementById('modeSwitcherBtn');
-    const switcher = document.getElementById('modeSwitcher');
-    if (!target) return;
-
-    const wrap = document.createElement('div');
-    wrap.id = 'modeHintOverlay';
-    wrap.innerHTML = `
-        <div class="tour-frame" id="mhFrameTop"></div>
-        <div class="tour-frame" id="mhFrameBottom"></div>
-        <div class="tour-frame" id="mhFrameLeft"></div>
-        <div class="tour-frame" id="mhFrameRight"></div>
-        <div class="tour-spot" id="mhSpot" style="border-radius:50%;"></div>
-        <div class="tour-tooltip" id="mhTooltip" style="width:300px;">
-            <div class="tour-tt-title">🧭 Así cambiás de sección</div>
-            <div class="tour-tt-text">
-                Esta bola flotante es tu menú principal. Pasá el mouse sobre ella
-                (o tocala en el celular) y elegí entre <strong>Home</strong>,
-                <strong>Planes de Estudio</strong> y <strong>Generar Horario</strong>.
-            </div>
-            <div class="tour-tt-footer">
-                <div class="tour-tt-btns" style="justify-content:flex-end;">
-                    <button class="tour-btn tour-btn-next" onclick="dismissModeHint()">¡Entendido! ✓</button>
-                </div>
-            </div>
-        </div>`;
-    document.body.appendChild(wrap);
-
-    switcher?.classList.add('open'); // muestra el abanico de opciones de fondo
-    positionModeHint(target);
-    window.addEventListener('resize', repositionModeHintIfOpen);
-    document.addEventListener('keydown', modeHintKeyHandler);
-
-    // clic afuera del spot también cierra el hint
-    ['mhFrameTop', 'mhFrameBottom', 'mhFrameLeft', 'mhFrameRight'].forEach(id => {
-        document.getElementById(id)?.addEventListener('click', dismissModeHint);
-    });
-}
-
-function positionModeHint(el) {
-    const spot     = document.getElementById('mhSpot');
-    const tooltip  = document.getElementById('mhTooltip');
-    const top      = document.getElementById('mhFrameTop');
-    const bottom   = document.getElementById('mhFrameBottom');
-    const left     = document.getElementById('mhFrameLeft');
-    const right    = document.getElementById('mhFrameRight');
-    if (!spot || !tooltip) return;
-
-    const r   = el.getBoundingClientRect();
-    const pad = 10;
-
-    spot.style.top    = `${r.top - pad}px`;
-    spot.style.left   = `${r.left - pad}px`;
-    spot.style.width  = `${r.width + pad * 2}px`;
-    spot.style.height = `${r.height + pad * 2}px`;
-
-    top.style.cssText    = `top:0; left:0; width:100%; height:${r.top - pad}px;`;
-    bottom.style.cssText = `top:${r.bottom + pad}px; left:0; width:100%; height:calc(100% - ${r.bottom + pad}px);`;
-    left.style.cssText   = `top:${r.top - pad}px; left:0; width:${r.left - pad}px; height:${r.height + pad * 2}px;`;
-    right.style.cssText  = `top:${r.top - pad}px; left:${r.right + pad}px; width:calc(100% - ${r.right + pad}px); height:${r.height + pad * 2}px;`;
-
-    const ttRect = tooltip.getBoundingClientRect();
-    let ttTop  = r.top - ttRect.height - 20;
-    let ttLeft = r.right - ttRect.width;
-    if (ttTop < 10) ttTop = r.bottom + 20;
-    ttLeft = Math.min(Math.max(ttLeft, 10), window.innerWidth - ttRect.width - 10);
-    ttTop  = Math.min(Math.max(ttTop, 10), window.innerHeight - ttRect.height - 10);
-
-    tooltip.style.top  = `${ttTop}px`;
-    tooltip.style.left = `${ttLeft}px`;
-}
-
-function repositionModeHintIfOpen() {
-    const el = document.getElementById('modeSwitcherBtn');
-    if (document.getElementById('modeHintOverlay') && el) positionModeHint(el);
-}
-
-function modeHintKeyHandler(e) {
-    if (e.key === 'Escape') dismissModeHint();
-}
-
-function dismissModeHint() {
-    document.getElementById('modeHintOverlay')?.remove();
-    document.getElementById('modeSwitcher')?.classList.remove('open');
-    localStorage.setItem('TecPlanner_ModeHintSeen', 'true');
-    window.removeEventListener('resize', repositionModeHintIfOpen);
-    document.removeEventListener('keydown', modeHintKeyHandler);
-}
-
-function enviarCursandoAHorarios() {
-    switchAppMode('horarios');
-    // Pequeño delay para que renderHorariosLayout() de initHorarios() ya
-    // haya montado el DOM base antes de disparar la búsqueda.
-    setTimeout(() => mostrarCursandoEnHorario(), 50);
-}

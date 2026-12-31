@@ -154,7 +154,7 @@ const careers_information = {
                 icon: "🦠",
                 plan: 0,            // UCR: código 530101, plan 4
                 grado: "Licenciatura"
-            },
+            }
 
         };
         

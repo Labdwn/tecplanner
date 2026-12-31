@@ -18,7 +18,7 @@ const DL_LIBS = {
 };
 
 const DL_COLOR = {
-    marca:   [130, 87, 230],   // morado TecPlanner
+    marca:   [30, 58, 95],   // azul TecPlanner
     oscuro:  [24, 24, 27],
     gris:    [107, 114, 128],
     claro:   [243, 244, 246],
@@ -303,7 +303,7 @@ function dlPdfFormalBase(jsPDF, car, { orientacion = 'portrait', titulo = 'Plan 
     doc.setTextColor(203, 213, 225);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
-    doc.text('INSTITUTO TECNOLÓGICO DE COSTA RICA', 36, 34);
+    doc.text({ UCR: 'UNIVERSIDAD DE COSTA RICA', UNA: 'UNIVERSIDAD NACIONAL' }[universidadDe(currentMajor)] || 'INSTITUTO TECNOLÓGICO DE COSTA RICA', 36, 34);
     if (derecha) doc.text(derecha, W - 36, 34, { align: 'right' });
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
@@ -518,7 +518,7 @@ async function descargarPdfUsuario() {
 
 const DL_XL_NAVY = 'FF1E3A5F';
 const DL_XL = {
-    marca:   'FF8257E6',
+    marca:   'FF1E3A5F',
     oscuro:  'FF18181B',
     gris:    'FFF3F4F6',
     blanco:  'FFFFFFFF',
