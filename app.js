@@ -87,6 +87,29 @@ const OTROS_PLANES = {
     produccion:      [{ key: 'produccion_limon', texto: 'Bachillerato en Limón · Plan 1426' }],
 };
 
+// Planes reemplazados (planes_anteriores.js lo escribe el bot): siguen disponibles en "Otros planes"
+(window.PLANES_ANTERIORES || []).forEach(p => {
+    const actual = careers_information[p.key];
+    const etiqueta = String(careers_information[p.grupo].plan);
+    careers_information[p.grupo].plan = etiqueta.replace(String(p.plan || actual.plan), p.nuevo);
+    actual.plan = p.nuevo;
+    if (!p.anterior) return;
+
+    curriculums[p.anterior] = p.cursos;
+    careers_information[p.anterior] = { ...actual, plan: p.plan, modalidad: 'Plan anterior' };
+    CURRICULUM_VERSIONS[p.anterior] = CURRICULUM_VERSIONS[p.key];
+    MAJOR_TITLES[p.anterior] = `${MAJOR_TITLES[p.key] || p.key} · PLAN ${p.plan}`;
+    (OTROS_PLANES[p.grupo] ??= []).push({ key: p.anterior, texto: `${actual.enfasisNombre ? actual.enfasisNombre + ' · ' : ''}Plan ${p.plan} (anterior)` });
+
+    // quien ya tenía progreso sigue en el plan que estaba cursando
+    const viejo = localStorage.getItem(`TecPlanner_Data_${p.key}`);
+    if (!viejo || localStorage.getItem(`TecPlanner_Data_${p.anterior}`)) return;
+    try { if ((JSON.parse(viejo).version || 1) >= p.version) return; } catch { return; }
+    localStorage.setItem(`TecPlanner_Data_${p.anterior}`, viejo);
+    localStorage.removeItem(`TecPlanner_Data_${p.key}`);
+    if (localStorage.getItem('TecPlanner_ActiveMajor') === p.key) localStorage.setItem('TecPlanner_ActiveMajor', p.anterior);
+});
+
 // Inicializa las tarjetas de selección de carrera en la pantalla de inicio
 document.querySelectorAll('.major-card').forEach(card => {
     const careerKey = card.dataset.career;
