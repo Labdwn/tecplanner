@@ -10,7 +10,7 @@
 //   6. FILTROS DE SEMESTRE Y STATS DEL HUD
 //   7. MODAL DE CURSO (abrir / guardar / cerrar)
 //   8. MODO EDICIÓN RÁPIDA
-//   9. ÉNFASIS FORESTAL
+//   9. ÉNFASIS
 //  10. PERFIL ACADÉMICO (character sheet)
 //  11. PROMEDIO PONDERADO (modal detallado)
 //  12. CARGA MASIVA DE NOTAS
@@ -60,6 +60,21 @@ const MAJOR_TITLES = {
     seguridad:                          'ING. SEGURIDAD LABORAL',
 
     biotec_una: 'BIOTEC. (UNA)',
+
+    arquitectura:                    'ARQUITECTURA',
+    agronomia:                       'ING. AGRONOMÍA',
+    construccion:                    'ING. CONSTRUCCIÓN',
+    produccion_limon:                'ING. PRODUCCIÓN IND. · LIMÓN',
+    turismo_sostenible:              'TURISMO SOSTENIBLE',
+    turismo_rural:                   'TURISMO RURAL',
+    sostenibilidad_turistica:        'SOSTENIBILIDAD TURÍSTICA',
+    diseno_707:                      'ING. DISEÑO · PLAN 707',
+    diseno_productos:                'ING. DISEÑO · PRODUCTOS',
+    diseno_visual:                   'ING. DISEÑO · VISUAL',
+    electromecanica:                 'ING. ELECTROMECÁNICA',
+    electromecanica_instalaciones:   'ING. ELECTROMECÁNICA · INSTALACIONES',
+    electromecanica_aeronautica:     'ING. ELECTROMECÁNICA · AERONÁUTICA',
+    electromecanica_ciberfisicos:    'ING. ELECTROMECÁNICA · CIBERFÍSICOS',
 };
 
 
@@ -188,9 +203,25 @@ function saveToLocal() {
     localStorage.setItem(`TecPlanner_Data_${currentMajor}`, JSON.stringify(payload));
 }
 
+// Códigos que cambiaron en el plan oficial: el progreso guardado se traslada
+const CODIGOS_RENOMBRADOS = { BI1101: 'BI1108', BI1102: 'BI1109' };
+
+// Quien usaba Diseño antes de los énfasis sigue en su plan 707
+(function migrarDiseno() {
+    const viejo = localStorage.getItem('TecPlanner_Data_diseno');
+    if (!viejo || localStorage.getItem('TecPlanner_Data_diseno_707')) return;
+    try { if ((JSON.parse(viejo).version || 1) > 1) return; } catch { return; }
+    localStorage.setItem('TecPlanner_Data_diseno_707', viejo);
+    localStorage.removeItem('TecPlanner_Data_diseno');
+    if (localStorage.getItem('TecPlanner_ActiveMajor') === 'diseno') localStorage.setItem('TecPlanner_ActiveMajor', 'diseno_707');
+})();
+
 // Aplica un arreglo de cursos guardados (localStorage o import) sobre coursesDB
 function applySavedCourses(parsedData) {
     parsedData.forEach(savedCourse => {
+        if (CODIGOS_RENOMBRADOS[savedCourse.id] && !coursesDB.some(c => c.id === savedCourse.id)) {
+            savedCourse.id = CODIGOS_RENOMBRADOS[savedCourse.id];
+        }
         let originalCourse = coursesDB.find(c => c.id === savedCourse.id);
 
         // Si es un intento (retry) que no existe aún en coursesDB, recrearlo completo
@@ -610,8 +641,8 @@ function renderGrid() {
 
         container.appendChild(col);
 
-        // Insertar columna de bifurcación forestal entre bloque 5 y 6
-        if (parseInt(blockNum) === 5 && esForestal(currentMajor)) {
+        // Columna de bifurcación donde se separan los énfasis
+        if (grupoEnfasis(currentMajor) && parseInt(blockNum) === bloqueBifurcacion(currentMajor)) {
             container.appendChild(buildEnfasisColumn());
         }
     });
@@ -1057,26 +1088,46 @@ function toggleEditMode(mode) {
 
 
 // =============================================================================
-// 9. ÉNFASIS FORESTAL
+// 9. ÉNFASIS
 // =============================================================================
 
-// Retorna true si la carrera activa es cualquier variante de Forestal
-function esForestal(key) {
-    return key && key.startsWith('forestal');
-}
+// Carreras con énfasis: la clave del grupo es el plan común; cada opción es una carrera propia
+const ENFASIS = {
+    forestal: { titulo: 'ING. FORESTAL', opciones: [
+        { key: 'forestal_manejoYproduccion', nombre: 'Manejo y Producción', corto: 'Manejo', color: '#10b981' },
+        { key: 'forestal_conservacionYrestauracion', nombre: 'Conservación y Restauración', corto: 'Conservación', color: '#3b82f6' },
+    ] },
+    diseno: { titulo: 'ING. DISEÑO INDUSTRIAL', opciones: [
+        { key: 'diseno_productos', nombre: 'Desarrollo de Productos', corto: 'Productos', color: '#10b981' },
+        { key: 'diseno_visual', nombre: 'Comunicación Visual', corto: 'Visual', color: '#3b82f6' },
+    ] },
+    electromecanica: { titulo: 'ING. ELECTROMECÁNICA', opciones: [
+        { key: 'electromecanica_instalaciones', nombre: 'Instalaciones Electromecánicas', corto: 'Instalaciones', color: '#10b981' },
+        { key: 'electromecanica_aeronautica', nombre: 'Aeronáutica', corto: 'Aeronáutica', color: '#3b82f6' },
+        { key: 'electromecanica_ciberfisicos', nombre: 'Sistemas Ciberfísicos', corto: 'Ciberfísicos', color: '#a78bfa' },
+    ] },
+};
 
-// Retorna la clave del énfasis alternativo (el que no está activo)
-function otroEnfasis() {
-    if (currentMajor === 'forestal_manejoYproduccion')        return 'forestal_conservacionYrestauracion';
-    if (currentMajor === 'forestal_conservacionYrestauracion') return 'forestal_manejoYproduccion';
-    return null;
+// Clave del grupo ('forestal', 'diseno', ...) o null si la carrera no tiene énfasis
+function grupoEnfasis(key) {
+    return Object.keys(ENFASIS).find(g => g === key || ENFASIS[g].opciones.some(o => o.key === key)) || null;
 }
-
-// Retorna el nombre legible de un énfasis dado su clave
-function nombreEnfasis(key) {
-    if (key === 'forestal_manejoYproduccion')        return 'Manejo y Producción';
-    if (key === 'forestal_conservacionYrestauracion') return 'Conservación y Restauración';
-    return 'Forestal (genérico)';
+function datosEnfasis(key) {
+    const g = grupoEnfasis(key);
+    return g ? ENFASIS[g].opciones.find(o => o.key === key) || null : null;
+}
+function otrosEnfasis() {
+    const g = grupoEnfasis(currentMajor);
+    return g && datosEnfasis(currentMajor) ? ENFASIS[g].opciones.filter(o => o.key !== currentMajor) : [];
+}
+// Cursos del plan que no son comunes, y último bloque antes de que los énfasis se separen
+function cursosPropios(key) {
+    const comunes = new Set(curriculums[grupoEnfasis(key)].map(c => c.id));
+    return curriculums[key].filter(c => !comunes.has(c.id));
+}
+function bloqueBifurcacion(key) {
+    const g = grupoEnfasis(key);
+    return Math.min(...ENFASIS[g].opciones.flatMap(o => cursosPropios(o.key).map(c => c.block))) - 1;
 }
 
 // Actualiza los botones de énfasis en el HUD según la carrera activa
@@ -1085,43 +1136,36 @@ function renderEnfasisBtn() {
     const btnO = document.getElementById('btnOtroEnfasis');
     if (!btnE || !btnO) return;
 
-    const tieneEnfasis = currentMajor === 'forestal_manejoYproduccion' ||
-                         currentMajor === 'forestal_conservacionYrestauracion';
+    const activo = datosEnfasis(currentMajor);
+    const otros  = otrosEnfasis();
 
-    btnE.style.display = esForestal(currentMajor) ? 'flex' : 'none';
-    btnO.style.display = tieneEnfasis ? 'flex' : 'none';
+    btnE.style.display = grupoEnfasis(currentMajor) ? 'flex' : 'none';
+    btnO.style.display = activo ? 'flex' : 'none';
 
-    if (tieneEnfasis) {
-        btnE.querySelector('span').textContent = `${nombreEnfasis(currentMajor).split(' ')[0]} ÉNFASIS`;
-        btnE.title     = `Énfasis activo: ${nombreEnfasis(currentMajor)} · Clic para cambiar`;
-        btnO.querySelector('span').textContent = `${nombreEnfasis(otroEnfasis()).split(' ')[0]} VER`;
-        btnO.title     = `Ver cursos de: ${nombreEnfasis(otroEnfasis())}`;
-    } else {
-        btnE.querySelector('span').textContent = 'ÉNFASIS';
-        btnE.title     = 'Seleccioná tu énfasis';
+    btnE.querySelector('span').textContent = activo ? `${activo.corto} ÉNFASIS` : 'ÉNFASIS';
+    btnE.title = activo ? `Énfasis activo: ${activo.nombre} · Clic para cambiar` : 'Seleccioná tu énfasis';
+    if (activo) {
+        btnO.querySelector('span').textContent = otros.length === 1 ? `${otros[0].corto} VER` : 'OTROS VER';
+        btnO.title = `Ver cursos de: ${otros.map(o => o.nombre).join(', ')}`;
     }
 }
 
-// Abre el modal para seleccionar o cambiar el énfasis de Forestal
+// Abre el modal para seleccionar o cambiar el énfasis
 function openEnfasisModal() {
-    const activo = currentMajor !== 'forestal' ? currentMajor : null;
+    const g = grupoEnfasis(currentMajor);
+    if (!g) return;
+    const activo = datosEnfasis(currentMajor);
 
-    const cardStyle = (key) => {
-        const isActivo = activo === key;
-        const color    = key === 'forestal_manejoYproduccion' ? '#10b981' : '#3b82f6';
-        return `background:#0d0c0f; border:2px solid ${isActivo ? color : '#333'};
-                border-left:4px solid ${color}; border-radius:8px; padding:18px;
-                cursor:pointer; transition:all 0.2s;
-                ${isActivo ? `box-shadow:0 0 15px ${color}33;` : ''}`;
-    };
-
-    const badge = (key) => activo === key
-        ? `<span style="background:${key === 'forestal_manejoYproduccion' ? '#10b981' : '#3b82f6'};
-                        color:${key === 'forestal_manejoYproduccion' ? '#000' : '#fff'};
-                        font-size:0.7rem; padding:2px 8px; border-radius:10px; font-weight:700;">
-               ACTIVO
-           </span>`
-        : '';
+    const opciones = ENFASIS[g].opciones.map(o => {
+        const es = activo?.key === o.key;
+        return `
+            <div onclick="selectEnfasis('${o.key}')" style="background:#0d0c0f; border:2px solid ${es ? o.color : '#333'};
+                    border-left:4px solid ${o.color}; border-radius:8px; padding:18px; cursor:pointer;
+                    display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:700; color:#e5e7eb; font-size:1.05rem;">${o.nombre}</span>
+                ${es ? `<span style="background:${o.color}; color:#000; font-size:0.7rem; padding:2px 8px; border-radius:10px; font-weight:700;">ACTIVO</span>` : ''}
+            </div>`;
+    }).join('');
 
     const modal         = document.createElement('div');
     modal.id            = 'enfasisModal';
@@ -1132,36 +1176,21 @@ function openEnfasisModal() {
     modal.innerHTML = `
         <div class="modal-content" style="width:520px;">
             <div class="modal-header">
-                <div class="modal-title-code" style="color:#5ff1c0;">ING. FORESTAL</div>
+                <div class="modal-title-code" style="color:#5ff1c0;">${ENFASIS[g].titulo}</div>
                 <div class="modal-title-name">Seleccioná tu énfasis</div>
             </div>
             <div class="modal-body" style="gap:16px;">
                 <div style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.2);
                             border-radius:6px; padding:12px; font-size:0.88rem; color:var(--text-dim);">
-                    El progreso de los bloques 1-5 se conserva al cambiar de énfasis.
-                    Los bloques 6-10 son propios de cada énfasis y se guardan por separado.
+                    El progreso de los cursos comunes se conserva al cambiar de énfasis.
+                    Los cursos propios de cada énfasis se guardan por separado.
                 </div>
                 <div style="display:flex; flex-direction:column; gap:12px;">
-                    <div onclick="selectEnfasis('forestal_manejoYproduccion')" style="${cardStyle('forestal_manejoYproduccion')}">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <span style="font-weight:700; color:#e5e7eb; font-size:1.05rem;">Manejo y Producción Forestal</span>
-                            ${badge('forestal_manejoYproduccion')}
-                        </div>
-                        <div style="color:var(--text-dim); font-size:0.83rem;">Aprovechamiento · Manufactura · Plantaciones · Mercadeo forestal</div>
-                    </div>
-                    <div onclick="selectEnfasis('forestal_conservacionYrestauracion')" style="${cardStyle('forestal_conservacionYrestauracion')}">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <span style="font-weight:700; color:#e5e7eb; font-size:1.05rem;">Conservación y Restauración</span>
-                            ${badge('forestal_conservacionYrestauracion')}
-                        </div>
-                        <div style="color:var(--text-dim); font-size:0.83rem;">Restauración ecológica · Fauna silvestre · Impacto ambiental</div>
-                    </div>
+                    ${opciones}
                     ${activo ? `
-                    <div onclick="selectEnfasis('forestal')"
-                         style="background:#141a23; border:1px dashed #2c3848; border-radius:8px;
-                                padding:12px; cursor:pointer; text-align:center; transition:all 0.2s;"
-                         onmouseover="this.style.borderColor='#666'" onmouseout="this.style.borderColor='#444'">
-                        <span style="color:#555; font-size:0.85rem;">✕ Quitar énfasis · volver al plan genérico (bloques 1-5)</span>
+                    <div onclick="selectEnfasis('${g}')"
+                         style="background:#141a23; border:1px dashed #2c3848; border-radius:8px; padding:12px; cursor:pointer; text-align:center;">
+                        <span style="color:var(--text-dim); font-size:0.85rem;">✕ Quitar énfasis · volver al plan común</span>
                     </div>` : ''}
                 </div>
             </div>
@@ -1215,11 +1244,13 @@ function selectEnfasis(majorKey) {
 }
 
 // Muestra el panel comparativo del otro énfasis (sin cambiar al activo)
-function openOtroEnfasisPanel() {
-    const otroKey = otroEnfasis();
+function openOtroEnfasisPanel(key) {
+    const otros   = otrosEnfasis();
+    const otroKey = typeof key === 'string' ? key : otros[0]?.key;
     if (!otroKey) return;
 
-    const otroNombre = nombreEnfasis(otroKey);
+    const otroNombre = datosEnfasis(otroKey).nombre;
+    const propiosIds = new Set(cursosPropios(otroKey).map(c => c.id));
     const otroPlan   = JSON.parse(JSON.stringify(curriculums[otroKey]));
 
     // Cargar progreso guardado del otro énfasis si existe
@@ -1233,7 +1264,7 @@ function openOtroEnfasisPanel() {
         });
     }
 
-    const exclusivos = otroPlan.filter(c => c.block >= 6);
+    const exclusivos = otroPlan.filter(c => propiosIds.has(c.id));
     const bloques    = {};
     exclusivos.forEach(c => {
         if (!bloques[c.block]) bloques[c.block] = [];
@@ -1303,9 +1334,12 @@ function openOtroEnfasisPanel() {
             <div style="overflow-y:auto; flex:1; min-height:0; padding:20px 28px;">
                 <div style="font-size:0.78rem; color:#555; margin-bottom:16px; padding:10px 12px;
                             background:#141a23; border-radius:6px; border:1px dashed #2c3848;">
-                    Mostrando solo los cursos exclusivos de este énfasis (bloques 6-10).
-                    Los bloques 1-5 son comunes y ya los ves en tu árbol principal.
+                    Mostrando solo los cursos propios de este énfasis.
+                    Los comunes ya los ves en tu árbol principal.
                 </div>
+                ${otros.length > 1 ? `<div style="display:flex; gap:8px; margin-bottom:14px;">${otros.map(o =>
+                    `<button class="btn-modal ${o.key === otroKey ? 'btn-confirm' : 'btn-cancel'}"
+                        onclick="document.getElementById('otroEnfasisModal').remove(); openOtroEnfasisPanel('${o.key}')">${o.corto}</button>`).join('')}</div>` : ''}
                 ${tablasHtml}
             </div>
             <div class="modal-footer" style="flex-direction:column; gap:10px;">
@@ -1330,48 +1364,30 @@ function buildEnfasisColumn() {
     col.id           = 'enfasisColumn';
     col.style.cssText = 'min-width:160px; justify-content:center; align-items:center;';
 
-    const tieneEnfasis = currentMajor !== 'forestal';
-    const colorActivo  = currentMajor === 'forestal_manejoYproduccion' ? '#10b981' : '#3b82f6';
+    const g      = grupoEnfasis(currentMajor);
+    const activo = datosEnfasis(currentMajor);
+    const color  = activo ? activo.color : 'var(--accent)';
+    const boton  = (texto, accion, c) =>
+        `<button onclick="${accion}" style="background:transparent; border:1px solid ${c}; color:${c}; padding:7px 10px;
+                 border-radius:6px; cursor:pointer; font-weight:700; font-size:0.75rem; width:100%;">${texto}</button>`;
 
     col.innerHTML = `
         <div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px 10px; position:sticky; top:40px;">
-            <div style="width:2px; height:40px; background:linear-gradient(to bottom, #1e2835, ${tieneEnfasis ? colorActivo : 'var(--accent)'}); border-radius:2px;"></div>
-            <div style="background:${tieneEnfasis ? colorActivo + '18' : 'rgba(126,166,217,0.08)'};
-                        border:2px solid ${tieneEnfasis ? colorActivo : 'var(--accent)'};
-                        border-radius:12px; padding:18px 14px; text-align:center;
-                        box-shadow: 0 0 20px ${tieneEnfasis ? colorActivo + '33' : 'rgba(126,166,217,0.2)'}; min-width:140px;">
-                <div style="font-size:1.4rem; margin-bottom:8px;">
-                    ${tieneEnfasis ? (currentMajor === 'forestal_manejoYproduccion' ? '' : '') : ''}
-                </div>
+            <div style="width:2px; height:40px; background:${color};"></div>
+            <div style="border:2px solid ${color}; border-radius:12px; padding:18px 14px; text-align:center; min-width:140px;">
                 <div style="font-size:0.7rem; color:#555; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
-                    ${tieneEnfasis ? 'Énfasis activo' : 'Bifurcación'}
+                    ${activo ? 'Énfasis activo' : 'Bifurcación'}
                 </div>
-                <div style="font-weight:700; color:${tieneEnfasis ? colorActivo : 'var(--accent)'}; font-size:0.85rem; margin-bottom:12px; line-height:1.3;">
-                    ${tieneEnfasis ? nombreEnfasis(currentMajor).replace(/^[^\s]+\s/, '') : 'Seleccioná\ntu énfasis'}
+                <div style="font-weight:700; color:${color}; font-size:0.85rem; margin-bottom:12px; line-height:1.3;">
+                    ${activo ? activo.nombre : 'Seleccioná tu énfasis'}
                 </div>
-                ${tieneEnfasis ? `
-                <button onclick="openEnfasisModal()"
-                        style="background:transparent; border:1px solid ${colorActivo}; color:${colorActivo};
-                               padding:5px 12px; border-radius:6px; cursor:pointer; font-family:'Inter', system-ui, sans-serif;
-                               font-weight:700; font-size:0.75rem; width:100%; transition:all 0.2s;"
-                        onmouseover="this.style.background='${colorActivo}22'"
-                        onmouseout="this.style.background='transparent'">Cambiar</button>` : `
                 <div style="display:flex; flex-direction:column; gap:8px;">
-                    <button onclick="selectEnfasis('forestal_manejoYproduccion')"
-                            style="background:rgba(16,185,129,0.08); border:1px solid #10b981; color:#5ff1c0;
-                                   padding:7px 10px; border-radius:6px; cursor:pointer; font-family:'Inter', system-ui, sans-serif;
-                                   font-weight:700; font-size:0.75rem; width:100%; transition:all 0.2s;"
-                            onmouseover="this.style.background='rgba(16,185,129,0.18)'"
-                            onmouseout="this.style.background='rgba(16,185,129,0.08)'">Manejo</button>
-                    <button onclick="selectEnfasis('forestal_conservacionYrestauracion')"
-                            style="background:rgba(59,130,246,0.08); border:1px solid #3b82f6; color:#5d97f2;
-                                   padding:7px 10px; border-radius:6px; cursor:pointer; font-family:'Inter', system-ui, sans-serif;
-                                   font-weight:700; font-size:0.75rem; width:100%; transition:all 0.2s;"
-                            onmouseover="this.style.background='rgba(59,130,246,0.18)'"
-                            onmouseout="this.style.background='rgba(59,130,246,0.08)'">Conservación</button>
-                </div>`}
+                    ${activo
+                        ? boton('Cambiar', 'openEnfasisModal()', activo.color)
+                        : ENFASIS[g].opciones.map(o => boton(o.corto, `selectEnfasis('${o.key}')`, o.color)).join('')}
+                </div>
             </div>
-            <div style="width:2px; height:40px; background:linear-gradient(to bottom, ${tieneEnfasis ? colorActivo : 'var(--accent)'}, #333); border-radius:2px;"></div>
+            <div style="width:2px; height:40px; background:${color};"></div>
         </div>`;
 
     return col;
