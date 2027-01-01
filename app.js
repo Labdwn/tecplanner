@@ -38,6 +38,13 @@ let currentSearchQuery = '';
 
 // Mapa de títulos de carrera para el HUD
 const MAJOR_TITLES = {
+    electrica: 'ING. ELÉCTRICA',
+    electrica_electronica: 'ING. ELÉCTRICA · ELECTRÓNICA Y TELECOM.',
+    electrica_energia: 'ING. ELÉCTRICA · ENERGÍA',
+    electrica_computadoras: 'ING. ELÉCTRICA · COMPUTADORAS Y REDES',
+    electrica_lic_control: 'LIC. ELÉCTRICA · CONTROL DIGITAL',
+    electrica_lic_potencia: 'LIC. ELÉCTRICA · POTENCIA',
+    electrica_lic_comunicacion: 'LIC. ELÉCTRICA · COMUNICACIÓN',
     fisica:                             'ING. FÍSICA',
     biotecnologia:                      'BIOTECNOLOGÍA',
     electronica:                        'ING. ELECTRÓNICA',
@@ -82,6 +89,11 @@ const MAJOR_TITLES = {
 
 // Otros planes que se ofrecen dentro de la tarjeta de una carrera
 const OTROS_PLANES = {
+    electrica: [
+        { key: 'electrica_lic_control', texto: 'Licenciatura · Control Electrónico Digital' },
+        { key: 'electrica_lic_potencia', texto: 'Licenciatura · Sistemas de Potencia' },
+        { key: 'electrica_lic_comunicacion', texto: 'Licenciatura · Sistemas de Comunicación' },
+    ],
     electromecanica: [{ key: 'mantenimiento', texto: 'Mantenimiento Industrial · Plan 1313 (anterior)' }],
     diseno:          [{ key: 'diseno_707', texto: 'Comunicación Visual · Plan 707 (anterior)' }],
     produccion:      [{ key: 'produccion_limon', texto: 'Bachillerato en Limón · Plan 1426' }],
@@ -160,7 +172,7 @@ document.querySelectorAll('.major-card').forEach(card => {
     card.append(boton, lista);
 });
 
-const UNIVERSIDAD_POR_CARRERA = { medicina: 'UCR', matematica: 'UCR', microbiologia: 'UCR', biotec_una: 'UNA' };
+const UNIVERSIDAD_POR_CARRERA = { electrica: 'UCR', electrica_electronica: 'UCR', electrica_energia: 'UCR', electrica_computadoras: 'UCR', electrica_lic_control: 'UCR', electrica_lic_potencia: 'UCR', electrica_lic_comunicacion: 'UCR', medicina: 'UCR', matematica: 'UCR', microbiologia: 'UCR', biotec_una: 'UNA' };
 function universidadDe(key) { return UNIVERSIDAD_POR_CARRERA[key] || 'TEC'; }
 
 function sinTildes(texto) {
@@ -1183,6 +1195,11 @@ function toggleEditMode(mode) {
 
 // Carreras con énfasis: la clave del grupo es el plan común; cada opción es una carrera propia
 const ENFASIS = {
+    electrica: { titulo: 'ING. ELÉCTRICA', opciones: [
+        { key: 'electrica_electronica', nombre: 'Electrónica y Telecomunicaciones', corto: 'Electrónica', color: '#10b981' },
+        { key: 'electrica_energia', nombre: 'Sistemas de Energía', corto: 'Energía', color: '#3b82f6' },
+        { key: 'electrica_computadoras', nombre: 'Computadoras y Redes', corto: 'Computadoras', color: '#a78bfa' },
+    ] },
     forestal: { titulo: 'ING. FORESTAL', opciones: [
         { key: 'forestal_manejoYproduccion', nombre: 'Manejo y Producción', corto: 'Manejo', color: '#10b981' },
         { key: 'forestal_conservacionYrestauracion', nombre: 'Conservación y Restauración', corto: 'Conservación', color: '#3b82f6' },
