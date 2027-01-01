@@ -405,39 +405,39 @@ const careers_information = {
             ],
             electrica_lic_control: [
                 // CICLO 9
-                { id: 'IE-0579', block: 9, name: 'Administración de Sistemas', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'IE-0599', block: 9, name: 'Anteproyecto de Trabajo Final de Graduación', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'IE-0613', block: 9, name: 'Electrónica Industrial', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'OPT-1', block: 9, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'OPT-2', block: 9, name: 'Optativo Opcional', cred: 0, reqs: [], coreqs: [], userSem: 9 },
+                { id: 'IE-0579', block: 9, name: 'Administración de Sistemas', cred: 4, reqs: ['IE-0479','IE-0470'], coreqs: [], userSem: 9 },
+                { id: 'IE-0599', block: 9, name: 'Anteproyecto de Trabajo Final de Graduación', cred: 4, reqs: ['IE-0499','IE-0502'], coreqs: [], userSem: 9 },
+                { id: 'IE-0613', block: 9, name: 'Electrónica Industrial', cred: 4, reqs: ['IE-0413','IE-0315','IE-0416','IE-0116','IE-0316'], coreqs: [], userSem: 9 },
+                { id: 'OPT-L1', block: 9, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 9 },
+                { id: 'OPT-L2', block: 9, name: 'Optativo Opcional', cred: 0, reqs: [], coreqs: [], userSem: 9 },
                 // CICLO 10
-                { id: 'IE-0541', block: 10, name: 'Seguridad Ocupacional', cred: 3, reqs: [], coreqs: [], userSem: 10 },
-                { id: 'IE-0679', block: 10, name: 'Ciencia de Datos para la Estimación y Pronóstico de Eventos', cred: 3, reqs: ['IE-0579'], coreqs: [], userSem: 10 },
-                { id: 'OPT-3', block: 10, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 10 },
+                { id: 'IE-0541', block: 10, name: 'Seguridad Ocupacional', cred: 3, reqs: ['IE-0501'], coreqs: [], userSem: 10 },
+                { id: 'IE-0679', block: 10, name: 'Ciencia de Datos para la Estimación y Pronóstico de Eventos', cred: 3, reqs: ['IE-0405','IE-0579'], coreqs: [], userSem: 10 },
+                { id: 'OPT-L3', block: 10, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 10 },
             ],
             electrica_lic_potencia: [
                 // CICLO 9
-                { id: 'IE-0579', block: 9, name: 'Administración de Sistemas', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'IE-0599', block: 9, name: 'Anteproyecto de Trabajo Final de Graduación', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'IE-0613', block: 9, name: 'Electrónica Industrial', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'OPT-1', block: 9, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'OPT-2', block: 9, name: 'Optativo Opcional', cred: 0, reqs: [], coreqs: [], userSem: 9 },
+                { id: 'IE-0579', block: 9, name: 'Administración de Sistemas', cred: 4, reqs: ['IE-0479','IE-0470'], coreqs: [], userSem: 9 },
+                { id: 'IE-0599', block: 9, name: 'Anteproyecto de Trabajo Final de Graduación', cred: 4, reqs: ['IE-0499','IE-0502'], coreqs: [], userSem: 9 },
+                { id: 'IE-0613', block: 9, name: 'Electrónica Industrial', cred: 4, reqs: ['IE-0413','IE-0315','IE-0416','IE-0116','IE-0316'], coreqs: [], userSem: 9 },
+                { id: 'OPT-L1', block: 9, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 9 },
+                { id: 'OPT-L2', block: 9, name: 'Optativo Opcional', cred: 0, reqs: [], coreqs: [], userSem: 9 },
                 // CICLO 10
-                { id: 'IE-0541', block: 10, name: 'Seguridad Ocupacional', cred: 3, reqs: [], coreqs: [], userSem: 10 },
-                { id: 'IE-0679', block: 10, name: 'Ciencia de Datos para la Estimación y Pronóstico de Eventos', cred: 3, reqs: ['IE-0579'], coreqs: [], userSem: 10 },
-                { id: 'OPT-3', block: 10, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 10 },
+                { id: 'IE-0541', block: 10, name: 'Seguridad Ocupacional', cred: 3, reqs: ['IE-0501'], coreqs: [], userSem: 10 },
+                { id: 'IE-0679', block: 10, name: 'Ciencia de Datos para la Estimación y Pronóstico de Eventos', cred: 3, reqs: ['IE-0405','IE-0579'], coreqs: [], userSem: 10 },
+                { id: 'OPT-L3', block: 10, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 10 },
             ],
             electrica_lic_comunicacion: [
                 // CICLO 9
-                { id: 'IE-0579', block: 9, name: 'Administración de Sistemas', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'IE-0599', block: 9, name: 'Anteproyecto de Trabajo Final de Graduación', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'IE-0613', block: 9, name: 'Electrónica Industrial', cred: 4, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'OPT-1', block: 9, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 9 },
-                { id: 'OPT-2', block: 9, name: 'Optativo Opcional', cred: 0, reqs: [], coreqs: [], userSem: 9 },
+                { id: 'IE-0579', block: 9, name: 'Administración de Sistemas', cred: 4, reqs: ['IE-0479','IE-0470'], coreqs: [], userSem: 9 },
+                { id: 'IE-0599', block: 9, name: 'Anteproyecto de Trabajo Final de Graduación', cred: 4, reqs: ['IE-0499','IE-0502'], coreqs: [], userSem: 9 },
+                { id: 'IE-0613', block: 9, name: 'Electrónica Industrial', cred: 4, reqs: ['IE-0413','IE-0315','IE-0416','IE-0116','IE-0316'], coreqs: [], userSem: 9 },
+                { id: 'OPT-L1', block: 9, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 9 },
+                { id: 'OPT-L2', block: 9, name: 'Optativo Opcional', cred: 0, reqs: [], coreqs: [], userSem: 9 },
                 // CICLO 10
-                { id: 'IE-0541', block: 10, name: 'Seguridad Ocupacional', cred: 3, reqs: [], coreqs: [], userSem: 10 },
-                { id: 'IE-0679', block: 10, name: 'Ciencia de Datos para la Estimación y Pronóstico de Eventos', cred: 3, reqs: ['IE-0579'], coreqs: [], userSem: 10 },
-                { id: 'OPT-3', block: 10, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 10 },
+                { id: 'IE-0541', block: 10, name: 'Seguridad Ocupacional', cred: 3, reqs: ['IE-0501'], coreqs: [], userSem: 10 },
+                { id: 'IE-0679', block: 10, name: 'Ciencia de Datos para la Estimación y Pronóstico de Eventos', cred: 3, reqs: ['IE-0405','IE-0579'], coreqs: [], userSem: 10 },
+                { id: 'OPT-L3', block: 10, name: 'Optativo', cred: 6, reqs: [], coreqs: [], userSem: 10 },
             ],
             diseno_707: [
                 // BLOQUE 0

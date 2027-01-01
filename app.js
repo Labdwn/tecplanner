@@ -89,11 +89,6 @@ const MAJOR_TITLES = {
 
 // Otros planes que se ofrecen dentro de la tarjeta de una carrera
 const OTROS_PLANES = {
-    electrica: [
-        { key: 'electrica_lic_control', texto: 'Licenciatura · Control Electrónico Digital' },
-        { key: 'electrica_lic_potencia', texto: 'Licenciatura · Sistemas de Potencia' },
-        { key: 'electrica_lic_comunicacion', texto: 'Licenciatura · Sistemas de Comunicación' },
-    ],
     electromecanica: [{ key: 'mantenimiento', texto: 'Mantenimiento Industrial · Plan 1313 (anterior)' }],
     diseno:          [{ key: 'diseno_707', texto: 'Comunicación Visual · Plan 707 (anterior)' }],
     produccion:      [{ key: 'produccion_limon', texto: 'Bachillerato en Limón · Plan 1426' }],
@@ -221,6 +216,14 @@ document.addEventListener('DOMContentLoaded', () => {
 function bootSystem() {
     currentMajor = localStorage.getItem('TecPlanner_ActiveMajor');
 
+    // La licenciatura ya no es un plan suelto: se abre dentro de la carrera
+    const suelta = LICENCIATURA.electrica.find(o => o.key === currentMajor);
+    if (suelta) {
+        localStorage.setItem('TecPlanner_Lic_electrica', suelta.key);
+        currentMajor = 'electrica';
+        localStorage.setItem('TecPlanner_ActiveMajor', currentMajor);
+    }
+
     // Una carrera que ya no se ofrece no debe cargarse
     if (currentMajor && !curriculums[currentMajor]) {
         localStorage.removeItem('TecPlanner_ActiveMajor');
@@ -255,7 +258,7 @@ function selectMajor(majorKey, titleText) {
 function loadMajor(majorKey, titleText) {
     currentMajor = majorKey;
     document.getElementById('hudTitle').innerText = `${universidadDe(majorKey)} · ${titleText.replace(/\s*(UCR|\(UNA\))$/i, '')}`;
-    coursesDB = JSON.parse(JSON.stringify(curriculums[majorKey]));
+    coursesDB = planDe(majorKey);
 
     init();
     renderEnfasisBtn();
@@ -281,6 +284,7 @@ const drawConnectionsDebounced = debounce(drawConnections, 80);
 
 function init() {
     loadFromLocal();
+    cargarProgresoLic();
     renderGrid();
     renderButtons();
     loadCourseHistory();
@@ -298,11 +302,22 @@ function init() {
 
 // Guarda el estado actual de coursesDB en localStorage, junto con la versión de la malla
 function saveToLocal() {
-    const payload = {
-        version: CURRICULUM_VERSIONS[currentMajor] || 1,
-        courses: coursesDB
-    };
-    localStorage.setItem(`TecPlanner_Data_${currentMajor}`, JSON.stringify(payload));
+    const guardar = (key, cursos) => localStorage.setItem(`TecPlanner_Data_${key}`,
+        JSON.stringify({ version: CURRICULUM_VERSIONS[key] || 1, courses: cursos }));
+
+    const lic = licActiva(currentMajor);
+    if (!lic) return guardar(currentMajor, coursesDB);
+
+    const ids = idsLic(lic.key);
+    guardar(currentMajor, coursesDB.filter(c => !esDeLic(c, ids)));
+    guardar(lic.key, coursesDB.filter(c => esDeLic(c, ids)));
+}
+
+function cargarProgresoLic() {
+    const lic = licActiva(currentMajor);
+    const raw = lic && localStorage.getItem(`TecPlanner_Data_${lic.key}`);
+    if (!raw) return;
+    try { applySavedCourses(JSON.parse(raw).courses || []); } catch (e) { /* respaldo dañado */ }
 }
 
 // Códigos que cambiaron en el plan oficial: el progreso guardado se traslada
@@ -423,6 +438,7 @@ function exportJSON() {
     const payload = {
         version: CURRICULUM_VERSIONS[currentMajor] || 1,
         major:   currentMajor,
+        licenciatura: licActiva(currentMajor)?.key,
         courses: coursesDB
     };
     const dataStr = JSON.stringify(payload, null, 2);
@@ -454,6 +470,15 @@ function importJSON(event) {
             const importedData   = esFormatoViejo ? parsed : (parsed.courses || null);
 
             if (Array.isArray(importedData)) {
+                const g = grupoLic(currentMajor);
+                if (g && LICENCIATURA[g].some(o => o.key === parsed.licenciatura) && licActiva(currentMajor)?.key !== parsed.licenciatura) {
+                    saveToLocal();
+                    localStorage.setItem(`TecPlanner_Lic_${g}`, parsed.licenciatura);
+                    coursesDB = planDe(currentMajor);
+                    loadFromLocal();
+                    cargarProgresoLic();
+                    renderEnfasisBtn();
+                }
                 applySavedCourses(importedData);
 
                 saveToLocal();
@@ -1215,6 +1240,42 @@ const ENFASIS = {
     ] },
 };
 
+// Carreras con licenciatura aparte: sus ciclos se agregan al final del plan.
+// Si la carrera no tiene licenciatura por énfasis, basta una sola opción.
+const LICENCIATURA = {
+    electrica: [
+        { key: 'electrica_lic_control', nombre: 'Control Electrónico Digital', corto: 'Control', color: '#10b981' },
+        { key: 'electrica_lic_potencia', nombre: 'Sistemas de Potencia', corto: 'Potencia', color: '#3b82f6' },
+        { key: 'electrica_lic_comunicacion', nombre: 'Sistemas de Comunicación', corto: 'Comunicación', color: '#a78bfa' },
+    ],
+};
+
+// Grupo al que se le puede sumar licenciatura; con énfasis, primero hay que elegir uno
+function grupoLic(key) {
+    const g = grupoEnfasis(key) || key;
+    return LICENCIATURA[g] && (!ENFASIS[g] || datosEnfasis(key)) ? g : null;
+}
+function licActiva(key) {
+    const g = grupoLic(key);
+    return g ? LICENCIATURA[g].find(o => o.key === localStorage.getItem(`TecPlanner_Lic_${g}`)) || null : null;
+}
+// Plan de la carrera más la licenciatura elegida. Un requisito "A o B" trae ambos: queda el que exista en el plan
+function planDe(key) {
+    const base = JSON.parse(JSON.stringify(curriculums[key]));
+    const lic = licActiva(key);
+    if (!lic) return base;
+    const extra = JSON.parse(JSON.stringify(curriculums[lic.key]));
+    const ids = new Set([...base, ...extra].map(c => c.id));
+    extra.forEach(c => {
+        c.reqs = c.reqs.filter(r => ids.has(r));
+        c.coreqs = c.coreqs.filter(r => ids.has(r));
+    });
+    return [...base, ...extra];
+}
+// El progreso de la licenciatura se guarda aparte, así sobrevive al cambio de énfasis
+const idsLic = (licKey) => new Set(curriculums[licKey].map(c => c.id));
+const esDeLic = (c, ids) => ids.has(c.id.replace(/_R\d+$/, ''));
+
 // Clave del grupo ('forestal', 'diseno', ...) o null si la carrera no tiene énfasis
 function grupoEnfasis(key) {
     return Object.keys(ENFASIS).find(g => g === key || ENFASIS[g].opciones.some(o => o.key === key)) || null;
@@ -1245,6 +1306,12 @@ function renderEnfasisBtn() {
 
     const activo = datosEnfasis(currentMajor);
     const otros  = otrosEnfasis();
+
+    const btnL = document.getElementById('btnLicenciatura');
+    const lic  = licActiva(currentMajor);
+    btnL.style.display = grupoLic(currentMajor) ? 'flex' : 'none';
+    btnL.querySelector('span').textContent = lic ? `LIC. ${lic.corto}` : 'LICENCIATURA';
+    btnL.title = lic ? `Licenciatura activa: ${lic.nombre} · Clic para cambiar` : 'Agregá la licenciatura a tu plan';
 
     btnE.style.display = grupoEnfasis(currentMajor) ? 'flex' : 'none';
     btnO.style.display = activo ? 'flex' : 'none';
@@ -1309,6 +1376,69 @@ function openEnfasisModal() {
     document.body.appendChild(modal);
 }
 
+function openLicModal() {
+    const g = grupoLic(currentMajor);
+    if (!g) return;
+    const activa = licActiva(currentMajor);
+
+    const opciones = LICENCIATURA[g].map(o => {
+        const es = activa?.key === o.key;
+        return `
+            <div onclick="selectLic('${o.key}')" style="background:#0d0c0f; border:2px solid ${es ? o.color : '#333'};
+                    border-left:4px solid ${o.color}; border-radius:8px; padding:18px; cursor:pointer;
+                    display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:700; color:#e5e7eb; font-size:1.05rem;">${o.nombre}</span>
+                ${es ? `<span style="background:${o.color}; color:#000; font-size:0.7rem; padding:2px 8px; border-radius:10px; font-weight:700;">ACTIVA</span>` : ''}
+            </div>`;
+    }).join('');
+
+    const modal         = document.createElement('div');
+    modal.id            = 'licModal';
+    modal.className     = 'modal-overlay';
+    modal.style.cssText = 'display:flex; z-index:5000;';
+    modal.onclick       = (e) => { if (e.target === modal) modal.remove(); };
+    modal.innerHTML = `
+        <div class="modal-content" style="width:520px;">
+            <div class="modal-header">
+                <div class="modal-title-code" style="color:#5ff1c0;">${ENFASIS[g]?.titulo || MAJOR_TITLES[g] || ''}</div>
+                <div class="modal-title-name">Licenciatura</div>
+            </div>
+            <div class="modal-body" style="gap:12px;">
+                ${opciones}
+                ${activa ? `
+                <div onclick="selectLic('')" style="background:#141a23; border:1px dashed #2c3848; border-radius:8px; padding:12px; cursor:pointer; text-align:center;">
+                    <span style="color:var(--text-dim); font-size:0.85rem;">✕ Quitar licenciatura · solo bachillerato</span>
+                </div>` : ''}
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-cancel" onclick="document.getElementById('licModal').remove()">Cancelar</button>
+            </div>
+        </div>`;
+    document.body.appendChild(modal);
+}
+
+function selectLic(licKey) {
+    document.getElementById('licModal')?.remove();
+    const g = grupoLic(currentMajor);
+    if (!g) return;
+
+    saveToLocal();
+    if (licKey) localStorage.setItem(`TecPlanner_Lic_${g}`, licKey);
+    else localStorage.removeItem(`TecPlanner_Lic_${g}`);
+
+    coursesDB = planDe(currentMajor);
+    loadFromLocal();
+    cargarProgresoLic();
+    if (!coursesDB.some(c => String(c.userSem) === String(activeFilterSemester))) activeFilterSemester = null;
+    renderGrid();
+    renderButtons();
+    setTimeout(drawConnections, 150);
+    setTimeout(drawConnections, 700);
+    updateStats(activeFilterSemester);
+    renderEnfasisBtn();
+    if (document.getElementById('characterSheet').classList.contains('open')) updateCharacterSheet();
+}
+
 // Cambia al énfasis indicado, migrando el progreso de los cursos comunes
 function selectEnfasis(majorKey) {
     document.getElementById('enfasisModal')?.remove();
@@ -1317,17 +1447,14 @@ function selectEnfasis(majorKey) {
 
     localStorage.setItem('TecPlanner_ActiveMajor', majorKey);
     currentMajor = majorKey;
-    coursesDB    = JSON.parse(JSON.stringify(curriculums[majorKey]));
+    coursesDB    = planDe(majorKey);
 
     const savedData = localStorage.getItem(`TecPlanner_Data_${majorKey}`);
     if (savedData) {
         // Ya había progreso guardado en este énfasis: restaurarlo
         const parsedSaved = JSON.parse(savedData);
         const savedList    = Array.isArray(parsedSaved) ? parsedSaved : (parsedSaved.courses || []);
-        savedList.forEach(saved => {
-            const c = coursesDB.find(x => x.id === saved.id);
-            if (c) { c.userSem = saved.userSem; c.status = saved.status; c.grade = saved.grade; c.prof = saved.prof; }
-        });
+        applySavedCourses(savedList);
     } else {
         // Primera vez en este énfasis: migrar cursos comunes del anterior
         progresoActual.forEach(anterior => {
@@ -1335,6 +1462,7 @@ function selectEnfasis(majorKey) {
             if (c) { c.userSem = anterior.userSem; c.status = anterior.status; c.grade = anterior.grade; c.prof = anterior.prof; }
         });
     }
+    cargarProgresoLic();
 
     const title = MAJOR_TITLES[majorKey] || majorKey.toUpperCase();
     document.getElementById('hudTitle').innerText = `${universidadDe(majorKey)} · ${title}`;

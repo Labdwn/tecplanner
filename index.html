@@ -25,14 +25,14 @@
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231e3a5f'/><text x='32' y='44' font-family='Arial,sans-serif' font-size='36' text-anchor='middle' fill='white'>T</text></svg>">
 
-    <link rel="stylesheet" href="styles.css?v=13">
+    <link rel="stylesheet" href="styles.css?v=14">
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-    <script src="curriculums.js?v=13" defer></script>
-    <script src="planes_anteriores.js?v=13" defer></script>
-    <script src="app.js?v=13" defer></script>
-    <script src="descargas.js?v=13" defer></script>
+    <script src="curriculums.js?v=14" defer></script>
+    <script src="planes_anteriores.js?v=14" defer></script>
+    <script src="app.js?v=14" defer></script>
+    <script src="descargas.js?v=14" defer></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="5ae8f5ae-ba6a-4e9d-bcc8-2136eec65c00"></script>
 </head>
 <body>
@@ -131,6 +131,7 @@
                 <button class="btn-profile" id="btnProfileToggle" onclick="toggleCharacterSheet()" title="Promedio, progreso e historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
                 <button class="btn-action" id="btnReiniciar" onclick="confirmReset()" title="Borra todo tu progreso de este navegador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg><span>Borrar</span></button>
                 <button class="btn-action" id="btnEnfasis" onclick="openEnfasisModal()" title="Seleccioná tu énfasis" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a9 9 0 0 1-9 9"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg><span>Énfasis</span></button>
+                <button class="btn-action" id="btnLicenciatura" onclick="openLicModal()" title="Agregá la licenciatura a tu plan" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a9 9 0 0 1-9 9"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg><span>Licenciatura</span></button>
                 <button class="btn-action" id="btnOtroEnfasis" onclick="openOtroEnfasisPanel()" title="Ver los cursos del otro énfasis" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a9 9 0 0 1-9 9"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg><span>Ver otro énfasis</span></button>
             </div>
         </div>
@@ -894,7 +895,7 @@
         <li><strong>Simulador de graduación</strong> según distintos ritmos de estudio.</li>
         <li><strong>Vista de lista</strong> filtrable por estado, semestre o búsqueda.</li>
         <li><strong>Historial de apertura</strong> — te avisa si un curso suele abrir en semestre 1, 2 o verano.</li>
-        <li><strong>Énfasis</strong> — disponibles en Forestal, Diseño Industrial y Electromecánica.</li>
+        <li><strong>Énfasis</strong> — disponibles en Forestal, Diseño Industrial, Electromecánica y Eléctrica (UCR), que además permite agregar la licenciatura.</li>
         <li><strong>Guardar / Cargar</strong> tu progreso en JSON, o descargarlo en PDF y Excel (plan original y el tuyo).</li>
         <li><strong>Tour guiado</strong> — botón MANUAL, te muestra cada función paso a paso.</li>
     </ul>

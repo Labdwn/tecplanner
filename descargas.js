@@ -102,7 +102,7 @@ function dlDesbloquea(lista) {
 
 // Plan oficial: la malla tal cual la define el TEC (no depende de lo que el usuario planeó)
 function dlPlanOriginal() {
-    const base = JSON.parse(JSON.stringify(curriculums[currentMajor] || coursesDB.filter(c => !c.isRetry)));
+    const base = curriculums[currentMajor] ? planDe(currentMajor) : JSON.parse(JSON.stringify(coursesDB.filter(c => !c.isRetry)));
     const cursos = base.sort((a, b) => a.block - b.block || a.id.localeCompare(b.id));
     const grupos = [];
     cursos.forEach(c => {

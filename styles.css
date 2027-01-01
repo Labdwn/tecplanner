@@ -1715,7 +1715,7 @@ path {
     transition: background 0.15s;
 }
 
-#btnEnfasis:hover {
+#btnEnfasis:hover, #btnLicenciatura:hover {
     background: rgba(16,185,129,0.18) !important;
     box-shadow: 0 0 20px rgba(16,185,129,0.4) !important;
     transform: scale(1.03);
