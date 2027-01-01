@@ -65,8 +65,6 @@ const MAJOR_TITLES = {
     agronomia:                       'ING. AGRONOMÍA',
     construccion:                    'ING. CONSTRUCCIÓN',
     produccion_limon:                'ING. PRODUCCIÓN IND. · LIMÓN',
-    turismo_sostenible:              'TURISMO SOSTENIBLE',
-    turismo_rural:                   'TURISMO RURAL',
     sostenibilidad_turistica:        'SOSTENIBILIDAD TURÍSTICA',
     diseno_707:                      'ING. DISEÑO · PLAN 707',
     diseno_productos:                'ING. DISEÑO · PRODUCTOS',
@@ -81,6 +79,13 @@ const MAJOR_TITLES = {
 // =============================================================================
 // 2. ARRANQUE Y SELECCIÓN DE CARRERA
 // =============================================================================
+
+// Otros planes que se ofrecen dentro de la tarjeta de una carrera
+const OTROS_PLANES = {
+    electromecanica: [{ key: 'mantenimiento', texto: 'Mantenimiento Industrial · Plan 1313 (anterior)' }],
+    diseno:          [{ key: 'diseno_707', texto: 'Comunicación Visual · Plan 707 (anterior)' }],
+    produccion:      [{ key: 'produccion_limon', texto: 'Bachillerato en Limón · Plan 1426' }],
+};
 
 // Inicializa las tarjetas de selección de carrera en la pantalla de inicio
 document.querySelectorAll('.major-card').forEach(card => {
@@ -101,12 +106,68 @@ document.querySelectorAll('.major-card').forEach(card => {
     `;
 
     card.onclick = () => selectMajor(careerKey, data.name.toUpperCase());
+
+    const otros = OTROS_PLANES[careerKey];
+    card.dataset.busqueda = sinTildes([data.name, careerKey === 'sostenibilidad_turistica' ? 'turismo' : '', ...(otros || []).map(o => o.texto)].join(' '));
+    if (!otros) return;
+
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'plan-toggle';
+    boton.setAttribute('aria-expanded', 'false');
+    boton.textContent = 'Otros planes ▾';
+
+    const lista = document.createElement('div');
+    lista.className = 'plan-lista';
+    lista.hidden = true;
+    otros.forEach(o => {
+        const opcion = document.createElement('button');
+        opcion.type = 'button';
+        opcion.textContent = o.texto;
+        opcion.onclick = e => { e.stopPropagation(); selectMajor(o.key, careers_information[o.key].name.toUpperCase()); };
+        lista.appendChild(opcion);
+    });
+
+    boton.onclick = e => {
+        e.stopPropagation();
+        lista.hidden = !lista.hidden;
+        boton.setAttribute('aria-expanded', String(!lista.hidden));
+        boton.textContent = lista.hidden ? 'Otros planes ▾' : 'Otros planes ▴';
+    };
+    card.append(boton, lista);
 });
 
 const UNIVERSIDAD_POR_CARRERA = { medicina: 'UCR', matematica: 'UCR', microbiologia: 'UCR', biotec_una: 'UNA' };
 function universidadDe(key) { return UNIVERSIDAD_POR_CARRERA[key] || 'TEC'; }
 
+function sinTildes(texto) {
+    return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+// Busca en las tres universidades; sin texto vuelve a la pestaña activa
+function buscarCarrera(texto) {
+    const q = sinTildes(texto.trim());
+    let total = 0;
+    document.querySelectorAll('.uni-panel').forEach(panel => {
+        let visibles = 0;
+        panel.querySelectorAll('.major-card').forEach(card => {
+            card.hidden = !!q && !(card.dataset.busqueda || '').includes(q);
+            if (!card.hidden) visibles++;
+        });
+        const activa = document.querySelector('.uni-tab[aria-selected="true"]').dataset.uni;
+        panel.hidden = q ? !visibles : panel.id !== `panel-${activa}`;
+        total += visibles;
+    });
+    document.getElementById('careerEmpty').hidden = !q || total > 0;
+}
+
 function mostrarUniversidad(uni) {
+    const buscador = document.getElementById('careerSearch');
+    if (buscador && buscador.value) {
+        buscador.value = '';
+        document.querySelectorAll('.major-card').forEach(c => c.hidden = false);
+        document.getElementById('careerEmpty').hidden = true;
+    }
     document.querySelectorAll('.uni-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.uni === uni)));
     document.querySelectorAll('.uni-panel').forEach(p => p.hidden = p.id !== `panel-${uni}`);
 }
@@ -124,6 +185,12 @@ document.addEventListener('DOMContentLoaded', () => {
 // Punto de entrada principal: decide si mostrar selector de carrera o cargar directamente
 function bootSystem() {
     currentMajor = localStorage.getItem('TecPlanner_ActiveMajor');
+
+    // Una carrera que ya no se ofrece no debe cargarse
+    if (currentMajor && !curriculums[currentMajor]) {
+        localStorage.removeItem('TecPlanner_ActiveMajor');
+        currentMajor = null;
+    }
 
     if (currentMajor) {
         const title = MAJOR_TITLES[currentMajor] || currentMajor.toUpperCase();

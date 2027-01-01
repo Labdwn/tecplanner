@@ -9,8 +9,6 @@ const careers_information = {
             agronomia: { name: 'Ing. Agronomía', icon: '🌱', plan: 310, grado: 'Licenciatura' },
             construccion: { name: 'Ing. Construcción', icon: '🏗️', plan: 509, grado: 'Licenciatura' },
             produccion_limon: { name: 'Ing. Producción Industrial · Limón', icon: '🏭', plan: 1426, grado: 'Bachillerato' },
-            turismo_sostenible: { name: 'Gestión del Turismo Sostenible', icon: '🧭', plan: 1900, grado: 'Bachillerato' },
-            turismo_rural: { name: 'Gestión del Turismo Rural', icon: '🏞️', plan: 1701, grado: 'Bachillerato' },
             sostenibilidad_turistica: { name: 'Gestión en Sostenibilidad Turística', icon: '♻️', plan: 1702, grado: 'Bachillerato' },
             fisica: {
                 name: "Ing. Física",
@@ -546,70 +544,6 @@ const careers_information = {
                 { id: 'PI4308', block: 8, name: 'Electiva I', cred: 3, hrs: 3, reqs: ['PI4303','PI4307'], coreqs: [], userSem: 8 },
                 { id: 'PI4901', block: 8, name: 'Práctica Profesional', cred: 8, reqs: ['PI3403','PI3512','PI4303','PI4306','PI4307','PI4309','PI4505','PI4507'], coreqs: [], userSem: 8 },
                 { id: 'SO4604', block: 8, name: 'Seguridad Y Salud Ocupacional', cred: 3, hrs: 3, reqs: ['PI3308'], coreqs: [], userSem: 8 },
-            ],
-            turismo_sostenible: [
-                // BLOQUE 1
-                { id: 'AE4208', block: 1, name: 'Desarrollo De Emprendedores', cred: 4, hrs: 12, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'BI3410', block: 1, name: 'Ecología y Problemática Ambiental', cred: 3, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'CI1106', block: 1, name: 'Comunicación Escrita', cred: 2, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'CS2303', block: 1, name: 'Relaciones Laborales', cred: 2, hrs: 6, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'PI3306', block: 1, name: 'Gestión de Calidad', cred: 3, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'SE1100', block: 1, name: 'Actividad Cultural I', cred: 0, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'TS1200', block: 1, name: 'Desarrollo Humano Sostenible', cred: 2, reqs: [], coreqs: [], userSem: 1 },
-                // BLOQUE 2
-                { id: 'AE5111', block: 2, name: 'Contabilidad y Finanzas', cred: 3, reqs: [], coreqs: [], userSem: 2 },
-                { id: 'CI1107', block: 2, name: 'Comunicación Oral', cred: 1, reqs: [], coreqs: [], userSem: 2 },
-                { id: 'SE1200', block: 2, name: 'Actividad Deportiva I', cred: 0, reqs: [], coreqs: [], userSem: 2 },
-                { id: 'TS1100', block: 2, name: 'Gestión Ambiental', cred: 3, reqs: ['BI3410'], coreqs: [], userSem: 2 },
-                { id: 'TS1201', block: 2, name: 'Turismo y Sociedad', cred: 2, reqs: ['TS1200'], coreqs: ['TS1202','TS1300'], userSem: 2 },
-                { id: 'TS1202', block: 2, name: 'Equidad y Participación Social', cred: 2, reqs: ['TS1200'], coreqs: [], userSem: 2 },
-                { id: 'TS1300', block: 2, name: 'Planificación del Turismo', cred: 2, reqs: [], coreqs: [], userSem: 2 },
-                // BLOQUE 3
-                { id: 'AE3414', block: 3, name: 'Fundamentos De Mercadeo', cred: 3, hrs: 9, reqs: ['AE5111'], coreqs: ['TS2301'], userSem: 3 },
-                { id: 'CI2202', block: 3, name: 'Inglés para Turismo Sostenible', cred: 2, reqs: [], coreqs: [], userSem: 3 },
-                { id: 'CS3401', block: 3, name: 'Seminario De Estudios Filosóficos Históricos', cred: 2, hrs: 3, reqs: ['CS2303'], coreqs: [], userSem: 3 },
-                { id: 'SO4604', block: 3, name: 'Seguridad Y Salud Ocupacional', cred: 3, hrs: 3, reqs: [], coreqs: [], userSem: 3 },
-                { id: 'TS2203', block: 3, name: 'Identidad y Patrimonio Cultural de Costa Rica', cred: 2, reqs: [], coreqs: [], userSem: 3 },
-                { id: 'TS2301', block: 3, name: 'Formulación y Evaluación de Proyectos', cred: 4, reqs: ['TS1300'], coreqs: [], userSem: 3 },
-                // BLOQUE 4
-                { id: 'CS4402', block: 4, name: 'Seminario De Estudios Costarricenses', cred: 2, hrs: 3, reqs: ['CS3401'], coreqs: [], userSem: 4 },
-                { id: 'TS2202', block: 4, name: 'Práctica de Especialidad', cred: 5, reqs: ['TS2301'], coreqs: [], userSem: 4 },
-                { id: 'TS2204', block: 4, name: 'Sociología del Turismo', cred: 2, reqs: ['TS1201','TS2203'], coreqs: [], userSem: 4 },
-            ],
-            turismo_rural: [
-                // BLOQUE 0
-                { id: 'CI0202', block: 0, name: 'Inglés Básico', cred: 2, reqs: [], coreqs: [], userSem: 0 },
-                // BLOQUE 1
-                { id: 'BI3409', block: 1, name: 'Fundamentos de Ecología', cred: 2, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'CI1106', block: 1, name: 'Comunicación Escrita', cred: 2, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'CI1305', block: 1, name: 'Inglés I para Administración', cred: 3, reqs: ['CI0202'], coreqs: [], userSem: 1 },
-                { id: 'CS1502', block: 1, name: 'Introducción A La Técnica Ciencia Y Tecnología', cred: 1, hrs: 2, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'SE1100', block: 1, name: 'Actividad Cultural I', cred: 0, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'TR1131', block: 1, name: 'Introducción a la Gestión del Turismo', cred: 2, reqs: [], coreqs: [], userSem: 1 },
-                { id: 'TR1132', block: 1, name: 'Legislación Turística de Costa Rica', cred: 3, reqs: [], coreqs: [], userSem: 1 },
-                // BLOQUE 2
-                { id: 'AE3127', block: 2, name: 'Administración Financiera I', cred: 3, reqs: [], coreqs: [], userSem: 2 },
-                { id: 'CI1107', block: 2, name: 'Comunicación Oral', cred: 1, reqs: [], coreqs: [], userSem: 2 },
-                { id: 'CI1306', block: 2, name: 'Inglés II para Administración', cred: 3, reqs: ['CI1305'], coreqs: [], userSem: 2 },
-                { id: 'SE1200', block: 2, name: 'Actividad Deportiva I', cred: 0, reqs: [], coreqs: [], userSem: 2 },
-                { id: 'TR2231', block: 2, name: 'Fundamentos Gestión Emprendimientos Sostenibles', cred: 3, reqs: [], coreqs: [], userSem: 2 },
-                { id: 'TR2233', block: 2, name: 'Mercadeo Tecnológico para el Turismo', cred: 2, reqs: [], coreqs: [], userSem: 2 },
-                { id: 'TR3211', block: 2, name: 'Gestión Ambiental y Turismo', cred: 3, reqs: ['BI3409'], coreqs: [], userSem: 2 },
-                { id: 'TR4231', block: 2, name: 'Servicios Turísticos Rurales', cred: 3, reqs: [], coreqs: [], userSem: 2 },
-                // BLOQUE 3
-                { id: 'CI2307', block: 3, name: 'Inglés III para Administración', cred: 3, reqs: ['CI1306'], coreqs: [], userSem: 3 },
-                { id: 'CS2101', block: 3, name: 'Ambiente Humano', cred: 2, reqs: [], coreqs: [], userSem: 3 },
-                { id: 'CS3401', block: 3, name: 'Seminario De Estudios Filosóficos Históricos', cred: 2, hrs: 3, reqs: [], coreqs: [], userSem: 3 },
-                { id: 'SE1400', block: 3, name: 'Actividad Cultural-Deportiva', cred: 0, reqs: [], coreqs: [], userSem: 3 },
-                { id: 'TR3235', block: 3, name: 'Planificación del Turismo', cred: 2, reqs: [], coreqs: [], userSem: 3 },
-                { id: 'TR3331', block: 3, name: 'Formulación y Metodologías Proyectos Turísticos', cred: 4, reqs: ['TR2231'], coreqs: [], userSem: 3 },
-                { id: 'TR4131', block: 3, name: 'Patrimonio Turístico Rural', cred: 2, reqs: [], coreqs: [], userSem: 3 },
-                { id: 'TR4133', block: 3, name: 'Introducción a la Interpretación Ambiental', cred: 2, reqs: [], coreqs: [], userSem: 3 },
-                // BLOQUE 4
-                { id: 'CS4402', block: 4, name: 'Seminario De Estudios Costarricenses', cred: 2, hrs: 3, reqs: [], coreqs: [], userSem: 4 },
-                { id: 'TR3431', block: 4, name: 'Práctica de Especialidad', cred: 8, reqs: ['TR3331'], coreqs: [], userSem: 4 },
-                { id: 'TR4232', block: 4, name: 'Innovación de Productos Turísticos', cred: 2, reqs: [], coreqs: [], userSem: 4 },
-                { id: 'TR4233', block: 4, name: 'Organización Comunal y Turismo', cred: 3, reqs: [], coreqs: [], userSem: 4 },
             ],
             sostenibilidad_turistica: [
                 // BLOQUE 0
@@ -2919,8 +2853,6 @@ const careers_information = {
             diseno_visual: 2,
             diseno_productos: 2,
             sostenibilidad_turistica: 2,
-            turismo_rural: 2,
-            turismo_sostenible: 2,
             produccion_limon: 2,
             construccion: 2,
             agronomia: 2,

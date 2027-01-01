@@ -2672,3 +2672,15 @@ body { background: var(--bg-color); }
 .uni-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .uni-tab { flex-direction: row; align-items: center; gap: 8px; }
 .uni-mini { height: 22px; max-width: 60px; object-fit: contain; background: #fff; border-radius: 3px; padding: 2px; }
+
+/* Buscador de carreras y otros planes */
+.career-search { display: block; width: 100%; max-width: 420px; margin: 16px auto; box-sizing: border-box; padding: 10px 14px; background: #141a23; color: #e5e7eb; border: 1px solid #2c3848; border-radius: 6px; font: inherit; }
+.career-search:focus { outline: 2px solid #7ea6d9; outline-offset: 1px; }
+.career-empty { text-align: center; color: var(--text-dim); }
+.major-card[hidden] { display: none; }
+.plan-toggle { margin-top: 12px; background: none; border: 1px solid #2c3848; border-radius: 6px; color: #9dbbe3; font: inherit; font-size: 0.8rem; padding: 5px 12px; cursor: pointer; }
+.plan-lista { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.plan-lista[hidden] { display: none; }
+.plan-lista button { background: #0f141c; border: 1px solid #2c3848; border-radius: 6px; color: #e5e7eb; font: inherit; font-size: 0.8rem; padding: 8px; cursor: pointer; }
+.plan-toggle:hover, .plan-lista button:hover { border-color: #7ea6d9; }
+.uni-tabs .uni-tab { align-items: center; }
