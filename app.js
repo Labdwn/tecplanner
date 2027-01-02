@@ -3697,7 +3697,10 @@ const CAL_CATEGORIAS = {
     apelaciones: { color: '#f59e0b', label: 'Apelaciones' },
     lectivo:     { color: '#06b6d4', label: 'Lecciones' },
 };
+// TEC se actualiza solo; UCR se carga a mano desde su PDF anual.
+const CAL_ARCHIVOS = { tec: 'scraper/output/calendario.json', ucr: 'scraper/output/calendario_ucr.json' };
 const CAL_TIPO_A_CATEGORIA = {
+    prematricula: 'matricula', retiro: 'apelaciones',
     guia_horarios: 'guia', cursos_posibles: 'guia', citas_preliminar: 'guia', citas_definitivas: 'guia',
     matricula_ordinaria: 'matricula', matricula_extraordinaria: 'matricula',
     apelaciones_inclusiones: 'apelaciones',
@@ -3709,7 +3712,7 @@ const CAL_DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 const CAL_AGENDA_MAX = 6;
 const CAL_RANGO_CORTO = 14; // rangos más largos (ej. período lectivo) solo marcan su inicio y su fin
 
-const calEstado = { eventos: [], todos: [], anio: 0, mes: 0, seleccionado: null, listo: false };
+const calEstado = { eventos: [], todos: [], anio: 0, mes: 0, seleccionado: null, listo: false, uni: 'tec' };
 
 function fechaHoyCR() {
     return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Costa_Rica' });
@@ -3821,7 +3824,7 @@ function calHtmlPeriodo(hoy) {
         titulo = 'Preparación para evaluaciones finales';
         sub = `${escHtmlFechas(prep.etiquetaPeriodo)} · ${fechaCortaISO(prep.inicio)} – ${fechaCortaISO(prep.fin)}`;
     } else if (siguiente) {
-        titulo = 'Receso entre periodos';
+        titulo = calEstado.uni === 'ucr' ? 'Próximo ciclo' : 'Receso entre periodos';
         sub = `${escHtmlFechas(siguiente.etiquetaPeriodo)} inicia lecciones el <b>${fechaCortaISO(siguiente.inicio)}</b> (${diasEntreISO(hoy, siguiente.inicio) === 1 ? 'mañana' : 'en ' + diasEntreISO(hoy, siguiente.inicio) + ' días'})`;
     } else if (anterior) {
         titulo = 'Periodo lectivo finalizado';
@@ -3885,7 +3888,7 @@ function calHtmlCuadricula(hoy) {
     }
 
     const flecha = (dir, d) => `<button type="button" class="tc-nav" data-accion="${dir}" aria-label="${dir === 'prev' ? 'Mes anterior' : 'Mes siguiente'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></button>`;
-    const leyenda = Object.values(CAL_CATEGORIAS).map(c => `<span><i style="background:${c.color}"></i>${c.label}</span>`).join('')
+    const leyenda = Object.values(CAL_CATEGORIAS).map(c => `<span><i style="background:${c.color}"></i>${c.label}${calEstado.uni === 'ucr' && c === CAL_CATEGORIAS.apelaciones ? ' y retiro' : ''}</span>`).join('')
         + '<span><i class="tc-ley-cuad tc-ley-lectivo"></i>Periodo lectivo</span>'
         + '<span><i class="tc-ley-cuad tc-ley-verano"></i>Lectivo de verano</span>'
         + '<span><i class="tc-ley-marca">▶</i>Inicio</span><span><i class="tc-ley-marca">■</i>Fin</span>';
@@ -3979,14 +3982,29 @@ function renderCalendarioTEC() {
     }
 }
 
-async function cargarProximasFechas() {
+function calUniInicial() {
+    let guardada = null;
+    try { guardada = localStorage.getItem('TecPlanner_CalUni'); } catch (e) {}
+    if (CAL_ARCHIVOS[guardada]) return guardada;
+    return currentMajor && universidadDe(currentMajor) === 'UCR' ? 'ucr' : 'tec';
+}
+
+function elegirCalendario(uni) {
+    try { localStorage.setItem('TecPlanner_CalUni', uni); } catch (e) {}
+    cargarProximasFechas(uni);
+}
+
+async function cargarProximasFechas(uni = calUniInicial()) {
+    calEstado.uni = uni;
+    document.querySelectorAll('.tc-uni').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cal === uni)));
     const seccion = document.getElementById('homeFechasSection');
     if (!seccion) return;
 
     try {
-        const res = await fetch('scraper/output/calendario.json', { cache: 'no-cache' });
+        const res = await fetch(CAL_ARCHIVOS[uni], { cache: 'no-cache' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const { eventos } = await res.json();
+        if (uni !== calEstado.uni) return; // se cambió de universidad mientras cargaba
 
         calEstado.todos = eventos;
         calEstado.eventos = eventos
@@ -4007,6 +4025,12 @@ async function cargarProximasFechas() {
         seccion.style.display = '';
         renderCalendarioTEC();
     } catch (err) {
+        if (uni !== calEstado.uni) return;
+        // Si falla otra universidad, se vuelve al TEC; si no, la sección quedaría oculta para siempre.
+        if (uni !== 'tec') {
+            try { localStorage.removeItem('TecPlanner_CalUni'); } catch (e) {}
+            return cargarProximasFechas('tec');
+        }
         // Sin calendario (archivo ausente o sin red): la sección simplemente no se muestra.
         seccion.style.display = 'none';
     }

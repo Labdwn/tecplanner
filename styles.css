@@ -2684,3 +2684,8 @@ body { background: var(--bg-color); }
 .plan-lista button { background: #0f141c; border: 1px solid #2c3848; border-radius: 6px; color: #e5e7eb; font: inherit; font-size: 0.8rem; padding: 8px; cursor: pointer; }
 .plan-toggle:hover, .plan-lista button:hover { border-color: #7ea6d9; }
 .uni-tabs .uni-tab { align-items: center; }
+
+/* Home: selector de universidad del calendario */
+.tc-unis { display: flex; gap: 6px; margin-bottom: 10px; }
+.tc-uni { background: var(--foot); border: 1px solid var(--line); border-radius: 8px; padding: 7px 20px; cursor: pointer; color: #9cbce8; font-weight: 700; font-size: 0.85rem; }
+.tc-uni[aria-pressed="true"] { background: var(--navy); border-color: #9cbce8; color: #fff; }
